@@ -1,3 +1,4 @@
+
 #include <math.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -66,6 +67,8 @@ es_vlasov_1x2v_x_flux(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v_
   double Ex = U->Ex;
   double Ey = U->Ey;
 
+
+
   flux->flux_f = (vx * f);
   flux->flux_Ex = 0.0;
   flux->flux_Ey = 0.0;
@@ -84,6 +87,8 @@ es_vlasov_1x2v_vx_flux(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v
   double Ex = U->Ex;
   double Ey = U->Ey;
 
+
+
   flux->flux_f = (((q * Ex) * f) / m);
   flux->flux_Ex = 0.0;
   flux->flux_Ey = 0.0;
@@ -101,6 +106,8 @@ es_vlasov_1x2v_vy_flux(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v
   double f = U->f;
   double Ex = U->Ex;
   double Ey = U->Ey;
+
+
 
   flux->flux_f = (((q * Ey) * f) / m);
   flux->flux_Ex = 0.0;
@@ -147,6 +154,8 @@ es_vlasov_1x2v_x_wavespeed(const es_vlasov_1x2v_coordinates *C, const es_vlasov_
   double Ex = U->Ex;
   double Ey = U->Ey;
 
+
+
   wavespeed->mu1 = vx;
   wavespeed->mu2 = 0.0;
   wavespeed->mu3 = 0.0;
@@ -165,6 +174,8 @@ es_vlasov_1x2v_vx_wavespeed(const es_vlasov_1x2v_coordinates *C, const es_vlasov
   double Ex = U->Ex;
   double Ey = U->Ey;
 
+
+
   wavespeed->mu1 = ((q * Ex) / m);
   wavespeed->mu2 = 0.0;
   wavespeed->mu3 = 0.0;
@@ -182,6 +193,8 @@ es_vlasov_1x2v_vy_wavespeed(const es_vlasov_1x2v_coordinates *C, const es_vlasov
   double f = U->f;
   double Ex = U->Ex;
   double Ey = U->Ey;
+
+
 
   wavespeed->mu1 = ((q * Ey) / m);
   wavespeed->mu2 = 0.0;
@@ -249,6 +262,8 @@ es_vlasov_1x2v_x_diffusive_flux(const es_vlasov_1x2v_coordinates *C, const es_vl
   double Ex_vy = DU->Ex_vy;
   double Ey_vy = DU->Ey_vy;
 
+
+
   diffusive_flux->diffusive_flux_f = 0.0;
   diffusive_flux->diffusive_flux_Ex = 0.0;
   diffusive_flux->diffusive_flux_Ey = 0.0;
@@ -275,6 +290,8 @@ es_vlasov_1x2v_vx_diffusive_flux(const es_vlasov_1x2v_coordinates *C, const es_v
   double f_vy = DU->f_vy;
   double Ex_vy = DU->Ex_vy;
   double Ey_vy = DU->Ey_vy;
+
+
 
   diffusive_flux->diffusive_flux_f = 0.0;
   diffusive_flux->diffusive_flux_Ex = 0.0;
@@ -303,6 +320,8 @@ es_vlasov_1x2v_vy_diffusive_flux(const es_vlasov_1x2v_coordinates *C, const es_v
   double Ex_vy = DU->Ex_vy;
   double Ey_vy = DU->Ey_vy;
 
+
+
   diffusive_flux->diffusive_flux_f = 0.0;
   diffusive_flux->diffusive_flux_Ex = 0.0;
   diffusive_flux->diffusive_flux_Ey = 0.0;
@@ -318,6 +337,56 @@ create_diffusive_fluxes()
   diffusive_fluxes.vy_diffusive_flux = es_vlasov_1x2v_vy_diffusive_flux;
   
   return diffusive_fluxes;
+}
+
+typedef struct {
+  double source_f;
+  double source_Ex;
+  double source_Ey;
+} es_vlasov_1x2v_source;
+
+static inline void
+es_vlasov_1x2v_source_term(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v_parameters *P,
+  const es_vlasov_1x2v_state *U, es_vlasov_1x2v_source *source)
+{
+  double x = C->x;
+  double vx = C->vx;
+  double vy = C->vy;
+  double q = P->q;
+  double m = P->m;
+  double f = U->f;
+  double Ex = U->Ex;
+  double Ey = U->Ey;
+
+
+  source->source_f = 0.0;
+  source->source_Ex = 0.0;
+  source->source_Ey = 0.0;
+}
+
+typedef struct {
+  double mu1;
+  double mu2;
+  double mu3;
+} es_vlasov_1x2v_source_speed;
+
+static inline void
+es_vlasov_1x2v_source_speed_estimate(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v_parameters *P,
+  const es_vlasov_1x2v_state *U, es_vlasov_1x2v_source_speed *source_speed)
+{
+  double x = C->x;
+  double vx = C->vx;
+  double vy = C->vy;
+  double q = P->q;
+  double m = P->m;
+  double f = U->f;
+  double Ex = U->Ex;
+  double Ey = U->Ey;
+
+
+  source_speed->mu1 = 0.0;
+  source_speed->mu2 = 0.0;
+  source_speed->mu3 = 0.0;
 }
 
 typedef struct {
@@ -363,13 +432,31 @@ es_vlasov_1x2v_lax_friedrichs_x_wave_family(const es_vlasov_1x2v_coordinates *C_
   double q = P->q;
   double m = P->m;
 
-  wave_family->wave1.wave_f = (0.5 * ((f_R - f_L) - (((vx_R * f_R) - (vx_L * f_L)) / fmax(fabs(vx_L), fabs(vx_R)))));
-  wave_family->wave1.wave_Ex = (0.5 * ((Ex_R - Ex_L) - ((0.0 - 0.0) / fmax(fabs(vx_L), fabs(vx_R)))));
-  wave_family->wave1.wave_Ey = (0.5 * ((Ey_R - Ey_L) - ((0.0 - 0.0) / fmax(fabs(vx_L), fabs(vx_R)))));
+  double expr1 = (f_R - f_L);
+  double expr2 = fmax(fabs(vx_L), fabs(vx_R));
+  double expr3 = (((vx_R * f_R) - (vx_L * f_L)) / expr2);
+  double expr4 = (Ex_R - Ex_L);
+  double expr5 = (0.0 - 0.0);
+  double expr6 = (expr5 / expr2);
+  double expr7 = (Ey_R - Ey_L);
+  double expr8 = (q * Ex_R);
+  double expr9 = (q * Ex_L);
+  double expr10 = fmax(fabs((expr9 / m)), fabs((expr8 / m)));
+  double expr11 = ((((expr8 * f_R) / m) - ((expr9 * f_L) / m)) / expr10);
+  double expr12 = (expr5 / expr10);
+  double expr13 = (q * Ey_R);
+  double expr14 = (q * Ey_L);
+  double expr15 = fmax(fabs((expr14 / m)), fabs((expr13 / m)));
+  double expr16 = ((((expr13 * f_R) / m) - ((expr14 * f_L) / m)) / expr15);
+  double expr17 = (expr5 / expr15);
 
-  wave_family->wave2.wave_f = (0.5 * ((f_R - f_L) + (((vx_R * f_R) - (vx_L * f_L)) / fmax(fabs(vx_L), fabs(vx_R)))));
-  wave_family->wave2.wave_Ex = (0.5 * ((Ex_R - Ex_L) + ((0.0 - 0.0) / fmax(fabs(vx_L), fabs(vx_R)))));
-  wave_family->wave2.wave_Ey = (0.5 * ((Ey_R - Ey_L) + ((0.0 - 0.0) / fmax(fabs(vx_L), fabs(vx_R)))));
+  wave_family->wave1.wave_f = (0.5 * (expr1 - expr3));
+  wave_family->wave1.wave_Ex = (0.5 * (expr4 - expr6));
+  wave_family->wave1.wave_Ey = (0.5 * (expr7 - expr6));
+
+  wave_family->wave2.wave_f = (0.5 * (expr1 + expr3));
+  wave_family->wave2.wave_Ex = (0.5 * (expr4 + expr6));
+  wave_family->wave2.wave_Ey = (0.5 * (expr7 + expr6));
 }
 
 static inline void
@@ -392,19 +479,31 @@ es_vlasov_1x2v_lax_friedrichs_vx_wave_family(const es_vlasov_1x2v_coordinates *C
   double q = P->q;
   double m = P->m;
 
-  wave_family->wave1.wave_f = (0.5 * ((f_R - f_L) - (((((q * Ex_R) * f_R) / m) - (((q * Ex_L) * f_L) / m)) /
-    fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) / m))))));
-  wave_family->wave1.wave_Ex = (0.5 * ((Ex_R - Ex_L) - ((0.0 - 0.0) / fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) /
-    m))))));
-  wave_family->wave1.wave_Ey = (0.5 * ((Ey_R - Ey_L) - ((0.0 - 0.0) / fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) /
-    m))))));
+  double expr1 = (f_R - f_L);
+  double expr2 = fmax(fabs(vx_L), fabs(vx_R));
+  double expr3 = (((vx_R * f_R) - (vx_L * f_L)) / expr2);
+  double expr4 = (Ex_R - Ex_L);
+  double expr5 = (0.0 - 0.0);
+  double expr6 = (expr5 / expr2);
+  double expr7 = (Ey_R - Ey_L);
+  double expr8 = (q * Ex_R);
+  double expr9 = (q * Ex_L);
+  double expr10 = fmax(fabs((expr9 / m)), fabs((expr8 / m)));
+  double expr11 = ((((expr8 * f_R) / m) - ((expr9 * f_L) / m)) / expr10);
+  double expr12 = (expr5 / expr10);
+  double expr13 = (q * Ey_R);
+  double expr14 = (q * Ey_L);
+  double expr15 = fmax(fabs((expr14 / m)), fabs((expr13 / m)));
+  double expr16 = ((((expr13 * f_R) / m) - ((expr14 * f_L) / m)) / expr15);
+  double expr17 = (expr5 / expr15);
 
-  wave_family->wave2.wave_f = (0.5 * ((f_R - f_L) + (((((q * Ex_R) * f_R) / m) - (((q * Ex_L) * f_L) / m)) /
-    fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) / m))))));
-  wave_family->wave2.wave_Ex = (0.5 * ((Ex_R - Ex_L) + ((0.0 - 0.0) / fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) /
-    m))))));
-  wave_family->wave2.wave_Ey = (0.5 * ((Ey_R - Ey_L) + ((0.0 - 0.0) / fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) /
-    m))))));
+  wave_family->wave1.wave_f = (0.5 * (expr1 - expr11));
+  wave_family->wave1.wave_Ex = (0.5 * (expr4 - expr12));
+  wave_family->wave1.wave_Ey = (0.5 * (expr7 - expr12));
+
+  wave_family->wave2.wave_f = (0.5 * (expr1 + expr11));
+  wave_family->wave2.wave_Ex = (0.5 * (expr4 + expr12));
+  wave_family->wave2.wave_Ey = (0.5 * (expr7 + expr12));
 }
 
 static inline void
@@ -427,19 +526,31 @@ es_vlasov_1x2v_lax_friedrichs_vy_wave_family(const es_vlasov_1x2v_coordinates *C
   double q = P->q;
   double m = P->m;
 
-  wave_family->wave1.wave_f = (0.5 * ((f_R - f_L) - (((((q * Ey_R) * f_R) / m) - (((q * Ey_L) * f_L) / m)) /
-    fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) / m))))));
-  wave_family->wave1.wave_Ex = (0.5 * ((Ex_R - Ex_L) - ((0.0 - 0.0) / fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) /
-    m))))));
-  wave_family->wave1.wave_Ey = (0.5 * ((Ey_R - Ey_L) - ((0.0 - 0.0) / fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) /
-    m))))));
+  double expr1 = (f_R - f_L);
+  double expr2 = fmax(fabs(vx_L), fabs(vx_R));
+  double expr3 = (((vx_R * f_R) - (vx_L * f_L)) / expr2);
+  double expr4 = (Ex_R - Ex_L);
+  double expr5 = (0.0 - 0.0);
+  double expr6 = (expr5 / expr2);
+  double expr7 = (Ey_R - Ey_L);
+  double expr8 = (q * Ex_R);
+  double expr9 = (q * Ex_L);
+  double expr10 = fmax(fabs((expr9 / m)), fabs((expr8 / m)));
+  double expr11 = ((((expr8 * f_R) / m) - ((expr9 * f_L) / m)) / expr10);
+  double expr12 = (expr5 / expr10);
+  double expr13 = (q * Ey_R);
+  double expr14 = (q * Ey_L);
+  double expr15 = fmax(fabs((expr14 / m)), fabs((expr13 / m)));
+  double expr16 = ((((expr13 * f_R) / m) - ((expr14 * f_L) / m)) / expr15);
+  double expr17 = (expr5 / expr15);
 
-  wave_family->wave2.wave_f = (0.5 * ((f_R - f_L) + (((((q * Ey_R) * f_R) / m) - (((q * Ey_L) * f_L) / m)) /
-    fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) / m))))));
-  wave_family->wave2.wave_Ex = (0.5 * ((Ex_R - Ex_L) + ((0.0 - 0.0) / fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) /
-    m))))));
-  wave_family->wave2.wave_Ey = (0.5 * ((Ey_R - Ey_L) + ((0.0 - 0.0) / fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) /
-    m))))));
+  wave_family->wave1.wave_f = (0.5 * (expr1 - expr16));
+  wave_family->wave1.wave_Ex = (0.5 * (expr4 - expr17));
+  wave_family->wave1.wave_Ey = (0.5 * (expr7 - expr17));
+
+  wave_family->wave2.wave_f = (0.5 * (expr1 + expr16));
+  wave_family->wave2.wave_Ex = (0.5 * (expr4 + expr17));
+  wave_family->wave2.wave_Ey = (0.5 * (expr7 + expr17));
 }
 
 static inline es_vlasov_1x2v_lax_friedrichs_waves_3D
@@ -626,8 +737,12 @@ es_vlasov_1x2v_lax_friedrichs_x_speed_family(const es_vlasov_1x2v_coordinates *C
   double q = P->q;
   double m = P->m;
 
-  speed_family->speed1 = -(fmax(fabs(vx_L), fabs(vx_R)));
-  speed_family->speed2 = fmax(fabs(vx_L), fabs(vx_R));
+  double expr1 = fmax(fabs(vx_L), fabs(vx_R));
+  double expr2 = fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) / m)));
+  double expr3 = fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) / m)));
+
+  speed_family->speed1 = -(expr1);
+  speed_family->speed2 = expr1;
 }
 
 static inline void
@@ -650,8 +765,12 @@ es_vlasov_1x2v_lax_friedrichs_vx_speed_family(const es_vlasov_1x2v_coordinates *
   double q = P->q;
   double m = P->m;
 
-  speed_family->speed1 = -(fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) / m))));
-  speed_family->speed2 = fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) / m)));
+  double expr1 = fmax(fabs(vx_L), fabs(vx_R));
+  double expr2 = fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) / m)));
+  double expr3 = fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) / m)));
+
+  speed_family->speed1 = -(expr2);
+  speed_family->speed2 = expr2;
 }
 
 static inline void
@@ -674,8 +793,12 @@ es_vlasov_1x2v_lax_friedrichs_vy_speed_family(const es_vlasov_1x2v_coordinates *
   double q = P->q;
   double m = P->m;
 
-  speed_family->speed1 = -(fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) / m))));
-  speed_family->speed2 = fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) / m)));
+  double expr1 = fmax(fabs(vx_L), fabs(vx_R));
+  double expr2 = fmax(fabs(((q * Ex_L) / m)), fabs(((q * Ex_R) / m)));
+  double expr3 = fmax(fabs(((q * Ey_L) / m)), fabs(((q * Ey_R) / m)));
+
+  speed_family->speed1 = -(expr3);
+  speed_family->speed2 = expr3;
 }
 
 static inline es_vlasov_1x2v_lax_friedrichs_speeds_3D
@@ -1404,6 +1527,358 @@ const es_vlasov_1x2v_parameters *P)
     (fabs(Ey_right_reconstruction - Ey) < 1.0e-8));
 }
 
+typedef struct {
+  double stage_f;
+  double stage_Ex;
+  double stage_Ey;
+} es_vlasov_1x2v_ssp_rk3_stage;
+
+typedef struct {
+  es_vlasov_1x2v_ssp_rk3_stage stage1;
+  es_vlasov_1x2v_ssp_rk3_stage stage2;
+  es_vlasov_1x2v_ssp_rk3_stage stage3;
+} es_vlasov_1x2v_ssp_rk3_stage_family;
+
+typedef struct {
+  void (*x_stage_family)(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+    const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+    const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+    const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+    es_vlasov_1x2v_ssp_rk3_stage_family *stage_family);
+  void (*vx_stage_family)(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+    const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+    const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+    const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+    es_vlasov_1x2v_ssp_rk3_stage_family *stage_family);
+  void (*vy_stage_family)(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+    const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+    const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+    const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+    es_vlasov_1x2v_ssp_rk3_stage_family *stage_family);
+  void (*source_stage_family)(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+    const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+    const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+    const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+    es_vlasov_1x2v_ssp_rk3_stage_family *stage_family);
+} es_vlasov_1x2v_ssp_rk3_stages_3D;
+
+static inline void
+es_vlasov_1x2v_ssp_rk3_x_stage_family(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+  const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+  const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+  const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+  es_vlasov_1x2v_ssp_rk3_stage_family *stage_family)
+{
+  double x0 = C0->x;
+  double x1 = C1->x;
+  double x2 = C2->x;
+  double vx0 = C0->vx;
+  double vx1 = C1->vx;
+  double vx2 = C2->vx;
+  double vy0 = C0->vy;
+  double vy1 = C1->vy;
+  double vy2 = C2->vy;
+  double f0 = U0->f;
+  double f1 = U1->f;
+  double f2 = U2->f;
+  double Ex0 = U0->Ex;
+  double Ex1 = U1->Ex;
+  double Ex2 = U2->Ex;
+  double Ey0 = U0->Ey;
+  double Ey1 = U1->Ey;
+  double Ey2 = U2->Ey;
+  double f0_rhs = U0_RHS->f;
+  double f1_rhs = U1_RHS->f;
+  double f2_rhs = U2_RHS->f;
+  double Ex0_rhs = U0_RHS->Ex;
+  double Ex1_rhs = U1_RHS->Ex;
+  double Ex2_rhs = U2_RHS->Ex;
+  double Ey0_rhs = U0_RHS->Ey;
+  double Ey1_rhs = U1_RHS->Ey;
+  double Ey2_rhs = U2_RHS->Ey;
+  double q = P->q;
+  double m = P->m;
+
+  stage_family->stage1.stage_f = (f0 + (dt * f0_rhs));
+  stage_family->stage1.stage_Ex = (Ex0 + (dt * Ex0_rhs));
+  stage_family->stage1.stage_Ey = (Ey0 + (dt * Ey0_rhs));
+
+  stage_family->stage2.stage_f = ((0.75 * f0) + (0.25 * (f1 + (dt * f1_rhs))));
+  stage_family->stage2.stage_Ex = ((0.75 * Ex0) + (0.25 * (Ex1 + (dt * Ex1_rhs))));
+  stage_family->stage2.stage_Ey = ((0.75 * Ey0) + (0.25 * (Ey1 + (dt * Ey1_rhs))));
+
+  stage_family->stage3.stage_f = (((1.0 / 3.0) * f0) + ((2.0 / 3.0) * (f2 + (dt * f2_rhs))));
+  stage_family->stage3.stage_Ex = (((1.0 / 3.0) * Ex0) + ((2.0 / 3.0) * (Ex2 + (dt * Ex2_rhs))));
+  stage_family->stage3.stage_Ey = (((1.0 / 3.0) * Ey0) + ((2.0 / 3.0) * (Ey2 + (dt * Ey2_rhs))));
+}
+
+static inline void
+es_vlasov_1x2v_ssp_rk3_vx_stage_family(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+  const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+  const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+  const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+  es_vlasov_1x2v_ssp_rk3_stage_family *stage_family)
+{
+  double x0 = C0->x;
+  double x1 = C1->x;
+  double x2 = C2->x;
+  double vx0 = C0->vx;
+  double vx1 = C1->vx;
+  double vx2 = C2->vx;
+  double vy0 = C0->vy;
+  double vy1 = C1->vy;
+  double vy2 = C2->vy;
+  double f0 = U0->f;
+  double f1 = U1->f;
+  double f2 = U2->f;
+  double Ex0 = U0->Ex;
+  double Ex1 = U1->Ex;
+  double Ex2 = U2->Ex;
+  double Ey0 = U0->Ey;
+  double Ey1 = U1->Ey;
+  double Ey2 = U2->Ey;
+  double f0_rhs = U0_RHS->f;
+  double f1_rhs = U1_RHS->f;
+  double f2_rhs = U2_RHS->f;
+  double Ex0_rhs = U0_RHS->Ex;
+  double Ex1_rhs = U1_RHS->Ex;
+  double Ex2_rhs = U2_RHS->Ex;
+  double Ey0_rhs = U0_RHS->Ey;
+  double Ey1_rhs = U1_RHS->Ey;
+  double Ey2_rhs = U2_RHS->Ey;
+  double q = P->q;
+  double m = P->m;
+
+  stage_family->stage1.stage_f = (f0 + (dt * f0_rhs));
+  stage_family->stage1.stage_Ex = (Ex0 + (dt * Ex0_rhs));
+  stage_family->stage1.stage_Ey = (Ey0 + (dt * Ey0_rhs));
+
+  stage_family->stage2.stage_f = ((0.75 * f0) + (0.25 * (f1 + (dt * f1_rhs))));
+  stage_family->stage2.stage_Ex = ((0.75 * Ex0) + (0.25 * (Ex1 + (dt * Ex1_rhs))));
+  stage_family->stage2.stage_Ey = ((0.75 * Ey0) + (0.25 * (Ey1 + (dt * Ey1_rhs))));
+
+  stage_family->stage3.stage_f = (((1.0 / 3.0) * f0) + ((2.0 / 3.0) * (f2 + (dt * f2_rhs))));
+  stage_family->stage3.stage_Ex = (((1.0 / 3.0) * Ex0) + ((2.0 / 3.0) * (Ex2 + (dt * Ex2_rhs))));
+  stage_family->stage3.stage_Ey = (((1.0 / 3.0) * Ey0) + ((2.0 / 3.0) * (Ey2 + (dt * Ey2_rhs))));
+}
+
+static inline void
+es_vlasov_1x2v_ssp_rk3_vy_stage_family(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+  const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+  const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+  const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+  es_vlasov_1x2v_ssp_rk3_stage_family *stage_family)
+{
+  double x0 = C0->x;
+  double x1 = C1->x;
+  double x2 = C2->x;
+  double vx0 = C0->vx;
+  double vx1 = C1->vx;
+  double vx2 = C2->vx;
+  double vy0 = C0->vy;
+  double vy1 = C1->vy;
+  double vy2 = C2->vy;
+  double f0 = U0->f;
+  double f1 = U1->f;
+  double f2 = U2->f;
+  double Ex0 = U0->Ex;
+  double Ex1 = U1->Ex;
+  double Ex2 = U2->Ex;
+  double Ey0 = U0->Ey;
+  double Ey1 = U1->Ey;
+  double Ey2 = U2->Ey;
+  double f0_rhs = U0_RHS->f;
+  double f1_rhs = U1_RHS->f;
+  double f2_rhs = U2_RHS->f;
+  double Ex0_rhs = U0_RHS->Ex;
+  double Ex1_rhs = U1_RHS->Ex;
+  double Ex2_rhs = U2_RHS->Ex;
+  double Ey0_rhs = U0_RHS->Ey;
+  double Ey1_rhs = U1_RHS->Ey;
+  double Ey2_rhs = U2_RHS->Ey;
+  double q = P->q;
+  double m = P->m;
+
+  stage_family->stage1.stage_f = (f0 + (dt * f0_rhs));
+  stage_family->stage1.stage_Ex = (Ex0 + (dt * Ex0_rhs));
+  stage_family->stage1.stage_Ey = (Ey0 + (dt * Ey0_rhs));
+
+  stage_family->stage2.stage_f = ((0.75 * f0) + (0.25 * (f1 + (dt * f1_rhs))));
+  stage_family->stage2.stage_Ex = ((0.75 * Ex0) + (0.25 * (Ex1 + (dt * Ex1_rhs))));
+  stage_family->stage2.stage_Ey = ((0.75 * Ey0) + (0.25 * (Ey1 + (dt * Ey1_rhs))));
+
+  stage_family->stage3.stage_f = (((1.0 / 3.0) * f0) + ((2.0 / 3.0) * (f2 + (dt * f2_rhs))));
+  stage_family->stage3.stage_Ex = (((1.0 / 3.0) * Ex0) + ((2.0 / 3.0) * (Ex2 + (dt * Ex2_rhs))));
+  stage_family->stage3.stage_Ey = (((1.0 / 3.0) * Ey0) + ((2.0 / 3.0) * (Ey2 + (dt * Ey2_rhs))));
+}
+
+static inline void
+es_vlasov_1x2v_ssp_rk3_source_stage_family(const es_vlasov_1x2v_coordinates *C0, const es_vlasov_1x2v_coordinates *C1,
+  const es_vlasov_1x2v_coordinates *C2, const es_vlasov_1x2v_state *U0, const es_vlasov_1x2v_state *U1,
+  const es_vlasov_1x2v_state *U2, const es_vlasov_1x2v_state *U0_RHS, const es_vlasov_1x2v_state *U1_RHS,
+  const es_vlasov_1x2v_state *U2_RHS, const es_vlasov_1x2v_parameters *P, const double dt,
+  es_vlasov_1x2v_ssp_rk3_stage_family *stage_family)
+{
+  double x0 = C0->x;
+  double x1 = C1->x;
+  double x2 = C2->x;
+  double vx0 = C0->vx;
+  double vx1 = C1->vx;
+  double vx2 = C2->vx;
+  double vy0 = C0->vy;
+  double vy1 = C1->vy;
+  double vy2 = C2->vy;
+  double f0 = U0->f;
+  double f1 = U1->f;
+  double f2 = U2->f;
+  double Ex0 = U0->Ex;
+  double Ex1 = U1->Ex;
+  double Ex2 = U2->Ex;
+  double Ey0 = U0->Ey;
+  double Ey1 = U1->Ey;
+  double Ey2 = U2->Ey;
+  double f0_rhs = U0_RHS->f;
+  double f1_rhs = U1_RHS->f;
+  double f2_rhs = U2_RHS->f;
+  double Ex0_rhs = U0_RHS->Ex;
+  double Ex1_rhs = U1_RHS->Ex;
+  double Ex2_rhs = U2_RHS->Ex;
+  double Ey0_rhs = U0_RHS->Ey;
+  double Ey1_rhs = U1_RHS->Ey;
+  double Ey2_rhs = U2_RHS->Ey;
+  double q = P->q;
+  double m = P->m;
+
+  stage_family->stage1.stage_f = (f0 + (dt * f0_rhs));
+  stage_family->stage1.stage_Ex = (Ex0 + (dt * Ex0_rhs));
+  stage_family->stage1.stage_Ey = (Ey0 + (dt * Ey0_rhs));
+
+  stage_family->stage2.stage_f = ((0.75 * f0) + (0.25 * (f1 + (dt * f1_rhs))));
+  stage_family->stage2.stage_Ex = ((0.75 * Ex0) + (0.25 * (Ex1 + (dt * Ex1_rhs))));
+  stage_family->stage2.stage_Ey = ((0.75 * Ey0) + (0.25 * (Ey1 + (dt * Ey1_rhs))));
+
+  stage_family->stage3.stage_f = (((1.0 / 3.0) * f0) + ((2.0 / 3.0) * (f2 + (dt * f2_rhs))));
+  stage_family->stage3.stage_Ex = (((1.0 / 3.0) * Ex0) + ((2.0 / 3.0) * (Ex2 + (dt * Ex2_rhs))));
+  stage_family->stage3.stage_Ey = (((1.0 / 3.0) * Ey0) + ((2.0 / 3.0) * (Ey2 + (dt * Ey2_rhs))));
+}
+
+static inline es_vlasov_1x2v_ssp_rk3_stages_3D
+create_stages()
+{
+  es_vlasov_1x2v_ssp_rk3_stages_3D stages;
+
+  stages.x_stage_family = es_vlasov_1x2v_ssp_rk3_x_stage_family;
+  stages.vx_stage_family = es_vlasov_1x2v_ssp_rk3_vx_stage_family;
+  stages.vy_stage_family = es_vlasov_1x2v_ssp_rk3_vy_stage_family;
+  stages.source_stage_family = es_vlasov_1x2v_ssp_rk3_source_stage_family;
+  
+  return stages;
+}
+
+static inline bool
+es_vlasov_1x2v_ssp_rk3_x_stages_consistent(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v_state *U,
+  const es_vlasov_1x2v_state *U_RHS, const es_vlasov_1x2v_parameters *P)
+{
+  es_vlasov_1x2v_ssp_rk3_stage_family stage_family;
+  es_vlasov_1x2v_ssp_rk3_x_stage_family(C, C, C, U, U, U, U_RHS, U_RHS, U_RHS, P, 0.0, &stage_family);
+
+  double f_stage1 = stage_family.stage1.stage_f;
+  double f_stage2 = stage_family.stage2.stage_f;
+  double f_stage3 = stage_family.stage3.stage_f;
+  double Ex_stage1 = stage_family.stage1.stage_Ex;
+  double Ex_stage2 = stage_family.stage2.stage_Ex;
+  double Ex_stage3 = stage_family.stage3.stage_Ex;
+  double Ey_stage1 = stage_family.stage1.stage_Ey;
+  double Ey_stage2 = stage_family.stage2.stage_Ey;
+  double Ey_stage3 = stage_family.stage3.stage_Ey;
+
+  double f = U->f;
+  double Ex = U->Ex;
+  double Ey = U->Ey;
+
+  return ((fabs(f_stage1 - f) < 1.0e-8) && (fabs(f_stage2 - f) < 1.0e-8) && (fabs(f_stage3 - f) < 1.0e-8) &&
+    (fabs(Ex_stage1 - Ex) < 1.0e-8) && (fabs(Ex_stage2 - Ex) < 1.0e-8) && (fabs(Ex_stage3 - Ex) < 1.0e-8) &&
+    (fabs(Ey_stage1 - Ey) < 1.0e-8) && (fabs(Ey_stage2 - Ey) < 1.0e-8) && (fabs(Ey_stage3 - Ey) < 1.0e-8));
+}
+
+static inline bool
+es_vlasov_1x2v_ssp_rk3_vx_stages_consistent(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v_state *U,
+  const es_vlasov_1x2v_state *U_RHS, const es_vlasov_1x2v_parameters *P)
+{
+  es_vlasov_1x2v_ssp_rk3_stage_family stage_family;
+  es_vlasov_1x2v_ssp_rk3_vx_stage_family(C, C, C, U, U, U, U_RHS, U_RHS, U_RHS, P, 0.0, &stage_family);
+
+  double f_stage1 = stage_family.stage1.stage_f;
+  double f_stage2 = stage_family.stage2.stage_f;
+  double f_stage3 = stage_family.stage3.stage_f;
+  double Ex_stage1 = stage_family.stage1.stage_Ex;
+  double Ex_stage2 = stage_family.stage2.stage_Ex;
+  double Ex_stage3 = stage_family.stage3.stage_Ex;
+  double Ey_stage1 = stage_family.stage1.stage_Ey;
+  double Ey_stage2 = stage_family.stage2.stage_Ey;
+  double Ey_stage3 = stage_family.stage3.stage_Ey;
+
+  double f = U->f;
+  double Ex = U->Ex;
+  double Ey = U->Ey;
+
+  return ((fabs(f_stage1 - f) < 1.0e-8) && (fabs(f_stage2 - f) < 1.0e-8) && (fabs(f_stage3 - f) < 1.0e-8) &&
+    (fabs(Ex_stage1 - Ex) < 1.0e-8) && (fabs(Ex_stage2 - Ex) < 1.0e-8) && (fabs(Ex_stage3 - Ex) < 1.0e-8) &&
+    (fabs(Ey_stage1 - Ey) < 1.0e-8) && (fabs(Ey_stage2 - Ey) < 1.0e-8) && (fabs(Ey_stage3 - Ey) < 1.0e-8));
+}
+
+static inline bool
+es_vlasov_1x2v_ssp_rk3_vy_stages_consistent(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v_state *U,
+  const es_vlasov_1x2v_state *U_RHS, const es_vlasov_1x2v_parameters *P)
+{
+  es_vlasov_1x2v_ssp_rk3_stage_family stage_family;
+  es_vlasov_1x2v_ssp_rk3_vy_stage_family(C, C, C, U, U, U, U_RHS, U_RHS, U_RHS, P, 0.0, &stage_family);
+
+  double f_stage1 = stage_family.stage1.stage_f;
+  double f_stage2 = stage_family.stage2.stage_f;
+  double f_stage3 = stage_family.stage3.stage_f;
+  double Ex_stage1 = stage_family.stage1.stage_Ex;
+  double Ex_stage2 = stage_family.stage2.stage_Ex;
+  double Ex_stage3 = stage_family.stage3.stage_Ex;
+  double Ey_stage1 = stage_family.stage1.stage_Ey;
+  double Ey_stage2 = stage_family.stage2.stage_Ey;
+  double Ey_stage3 = stage_family.stage3.stage_Ey;
+
+  double f = U->f;
+  double Ex = U->Ex;
+  double Ey = U->Ey;
+
+  return ((fabs(f_stage1 - f) < 1.0e-8) && (fabs(f_stage2 - f) < 1.0e-8) && (fabs(f_stage3 - f) < 1.0e-8) &&
+    (fabs(Ex_stage1 - Ex) < 1.0e-8) && (fabs(Ex_stage2 - Ex) < 1.0e-8) && (fabs(Ex_stage3 - Ex) < 1.0e-8) &&
+    (fabs(Ey_stage1 - Ey) < 1.0e-8) && (fabs(Ey_stage2 - Ey) < 1.0e-8) && (fabs(Ey_stage3 - Ey) < 1.0e-8));
+}
+
+static inline bool
+es_vlasov_1x2v_ssp_rk3_source_stages_consistent(const es_vlasov_1x2v_coordinates *C, const es_vlasov_1x2v_state *U,
+  const es_vlasov_1x2v_state *U_RHS, const es_vlasov_1x2v_parameters *P)
+{
+  es_vlasov_1x2v_ssp_rk3_stage_family stage_family;
+  es_vlasov_1x2v_ssp_rk3_source_stage_family(C, C, C, U, U, U, U_RHS, U_RHS, U_RHS, P, 0.0, &stage_family);
+
+  double f_stage1 = stage_family.stage1.stage_f;
+  double f_stage2 = stage_family.stage2.stage_f;
+  double f_stage3 = stage_family.stage3.stage_f;
+  double Ex_stage1 = stage_family.stage1.stage_Ex;
+  double Ex_stage2 = stage_family.stage2.stage_Ex;
+  double Ex_stage3 = stage_family.stage3.stage_Ex;
+  double Ey_stage1 = stage_family.stage1.stage_Ey;
+  double Ey_stage2 = stage_family.stage2.stage_Ey;
+  double Ey_stage3 = stage_family.stage3.stage_Ey;
+
+  double f = U->f;
+  double Ex = U->Ex;
+  double Ey = U->Ey;
+
+  return ((fabs(f_stage1 - f) < 1.0e-8) && (fabs(f_stage2 - f) < 1.0e-8) && (fabs(f_stage3 - f) < 1.0e-8) &&
+    (fabs(Ex_stage1 - Ex) < 1.0e-8) && (fabs(Ex_stage2 - Ex) < 1.0e-8) && (fabs(Ex_stage3 - Ex) < 1.0e-8) &&
+    (fabs(Ey_stage1 - Ey) < 1.0e-8) && (fabs(Ey_stage2 - Ey) < 1.0e-8) && (fabs(Ey_stage3 - Ey) < 1.0e-8));
+}
+
 int
 main(int argc, char *argv[])
 {
@@ -1411,4 +1886,4 @@ main(int argc, char *argv[])
   
   return 0;
 }
-                
+                    

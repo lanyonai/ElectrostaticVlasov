@@ -22,6 +22,8 @@
    'diffusive-fluxes (list
                       (list 0.0 0.0)
                       (list 0.0 0.0))
+   'sources (list 0.0 0.0)
+   'source-speeds (list 0.0 0.0)
    )
   )
 
@@ -86,4 +88,37 @@
                                   `(+ Ex (* 0.5 ,minmod_Ex)))))
    )
   )
-            
+
+(define ssp-rk3-1x1v
+  (hash
+   'name "ssp-rk3"
+   'order 3
+   'stages (list
+            (list
+             (list `(+ f0 (* dt f0_rhs))
+                   `(+ Ex0 (* dt Ex0_rhs)))
+             (list `(+ (* 0.75 f0) (* 0.25 (+ f1 (* dt f1_rhs))))
+                   `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs)))))
+             (list `(+ (* (/ 1.0 3.0) f0) (* (/ 2.0 3.0) (+ f2 (* dt f2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs)))))
+             )
+            (list
+             (list `(+ f0 (* dt f0_rhs))
+                   `(+ Ex0 (* dt Ex0_rhs)))
+             (list `(+ (* 0.75 f0) (* 0.25 (+ f1 (* dt f1_rhs))))
+                   `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs)))))
+             (list `(+ (* (/ 1.0 3.0) f0) (* (/ 2.0 3.0) (+ f2 (* dt f2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs)))))
+             )
+            )
+   'source-stages (list
+                   (list `(+ f0 (* dt f0_rhs))
+                         `(+ Ex0 (* dt Ex0_rhs)))
+                   (list `(+ (* 0.75 f0) (* 0.25 (+ f1 (* dt f1_rhs))))
+                         `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs)))))
+                   (list `(+ (* (/ 1.0 3.0) f0) (* (/ 2.0 3.0) (+ f2 (* dt f2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs)))))
+                   )
+   )
+  )
+                            

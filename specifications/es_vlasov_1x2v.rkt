@@ -33,6 +33,8 @@
                       (list 0.0 0.0 0.0)
                       (list 0.0 0.0 0.0)
                       (list 0.0 0.0 0.0))
+   'sources (list 0.0 0.0 0.0)
+   'source-speeds (list 0.0 0.0 0.0)
    )
   )
 
@@ -94,7 +96,7 @@
               (list `(- ,amax) amax))
             (let ([amax `(max (abs (/ (* q Ex_L) m)) (abs (/ (* q  Ex_R) m)))])
               (list `(- ,amax) amax))
-            (let ([amax `(max (abs (/ (* q Ey_L) m)) (abs (/ (* q Ey_R) m)))])
+            (let ([amax `(max (abs (/ (* q Ey_L) m)) (abs (/ (* q  Ey_R) m)))])
               (list `(- ,amax) amax)))
    )
   )
@@ -143,4 +145,57 @@
                                   `(+ Ey (* 0.5 ,minmod_Ey)))))
    )
   )
-            
+
+(define ssp-rk3-1x2v
+  (hash
+   'name "ssp-rk3"
+   'order 3
+   'stages (list
+            (list
+             (list `(+ f0 (* dt f0_rhs))
+                   `(+ Ex0 (* dt Ex0_rhs))
+                   `(+ Ey0 (* dt Ey0_rhs)))
+             (list `(+ (* 0.75 f0) (* 0.25 (+ f1 (* dt f1_rhs))))
+                   `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                   `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs)))))
+             (list `(+ (* (/ 1.0 3.0) f0) (* (/ 2.0 3.0) (+ f2 (* dt f2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs)))))
+             )
+            (list
+             (list `(+ f0 (* dt f0_rhs))
+                   `(+ Ex0 (* dt Ex0_rhs))
+                   `(+ Ey0 (* dt Ey0_rhs)))
+             (list `(+ (* 0.75 f0) (* 0.25 (+ f1 (* dt f1_rhs))))
+                   `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                   `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs)))))
+             (list `(+ (* (/ 1.0 3.0) f0) (* (/ 2.0 3.0) (+ f2 (* dt f2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs)))))
+             )
+            (list
+             (list `(+ f0 (* dt f0_rhs))
+                   `(+ Ex0 (* dt Ex0_rhs))
+                   `(+ Ey0 (* dt Ey0_rhs)))
+             (list `(+ (* 0.75 f0) (* 0.25 (+ f1 (* dt f1_rhs))))
+                   `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                   `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs)))))
+             (list `(+ (* (/ 1.0 3.0) f0) (* (/ 2.0 3.0) (+ f2 (* dt f2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs)))))
+             )
+            )
+   'source-stages (list
+                   (list `(+ f0 (* dt f0_rhs))
+                         `(+ Ex0 (* dt Ex0_rhs))
+                         `(+ Ey0 (* dt Ey0_rhs)))
+                   (list `(+ (* 0.75 f0) (* 0.25 (+ f1 (* dt f1_rhs))))
+                         `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                         `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs)))))
+                   (list `(+ (* (/ 1.0 3.0) f0) (* (/ 2.0 3.0) (+ f2 (* dt f2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs)))))
+                   )
+   )
+  )
+                            

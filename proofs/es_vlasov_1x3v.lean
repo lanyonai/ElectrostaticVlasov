@@ -1,7 +1,19 @@
-import Mathlib
+/- This proof artifact has been transpiled from the output of Lanyon's internal symbolic theorem-prover, 
+which implements the axioms of IEEE-754 floating-point arithmetic as detailed in https://arxiv.org/abs/2503.13877. -/
+
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Order.Group.Unbundled.Abs
+import Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 set_option linter.unusedVariables false
 set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1000000
 
 namespace es_vlasov_1x3v
@@ -45,11 +57,12 @@ noncomputable def xFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Fl
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     flux_f := (vx * f)
-    flux_Ex := 0.0
-    flux_Ey := 0.0
-    flux_Ez := 0.0
+    flux_Ex := 0
+    flux_Ey := 0
+    flux_Ez := 0
   }
 
 noncomputable def vxFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Flux :=
@@ -63,11 +76,12 @@ noncomputable def vxFluxExprs (C : Coordinates) (P : Parameters) (U : State) : F
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     flux_f := (((q * Ex) * f) / m)
-    flux_Ex := 0.0
-    flux_Ey := 0.0
-    flux_Ez := 0.0
+    flux_Ex := 0
+    flux_Ey := 0
+    flux_Ez := 0
   }
 
 noncomputable def vyFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Flux :=
@@ -81,11 +95,12 @@ noncomputable def vyFluxExprs (C : Coordinates) (P : Parameters) (U : State) : F
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     flux_f := (((q * Ey) * f) / m)
-    flux_Ex := 0.0
-    flux_Ey := 0.0
-    flux_Ez := 0.0
+    flux_Ex := 0
+    flux_Ey := 0
+    flux_Ez := 0
   }
 
 noncomputable def vzFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Flux :=
@@ -99,11 +114,12 @@ noncomputable def vzFluxExprs (C : Coordinates) (P : Parameters) (U : State) : F
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     flux_f := (((q * Ez) * f) / m)
-    flux_Ex := 0.0
-    flux_Ey := 0.0
-    flux_Ez := 0.0
+    flux_Ex := 0
+    flux_Ey := 0
+    flux_Ez := 0
   }
 
 noncomputable def fluxes (C : Coordinates) (P : Parameters) (U : State) : Fluxes4D :=
@@ -137,11 +153,12 @@ noncomputable def xWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State)
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     mu1 := vx
-    mu2 := 0.0
-    mu3 := 0.0
-    mu4 := 0.0
+    mu2 := 0
+    mu3 := 0
+    mu4 := 0
   }
 
 noncomputable def vxWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State) : WaveSpeed :=
@@ -155,11 +172,12 @@ noncomputable def vxWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     mu1 := ((q * Ex) / m)
-    mu2 := 0.0
-    mu3 := 0.0
-    mu4 := 0.0
+    mu2 := 0
+    mu3 := 0
+    mu4 := 0
   }
 
 noncomputable def vyWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State) : WaveSpeed :=
@@ -173,11 +191,12 @@ noncomputable def vyWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     mu1 := ((q * Ey) / m)
-    mu2 := 0.0
-    mu3 := 0.0
-    mu4 := 0.0
+    mu2 := 0
+    mu3 := 0
+    mu4 := 0
   }
 
 noncomputable def vzWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State) : WaveSpeed :=
@@ -191,11 +210,12 @@ noncomputable def vzWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     mu1 := ((q * Ez) / m)
-    mu2 := 0.0
-    mu3 := 0.0
-    mu4 := 0.0
+    mu2 := 0
+    mu3 := 0
+    mu4 := 0
   }
 
 noncomputable def wavespeeds (C : Coordinates) (P : Parameters) (U : State) : WaveSpeedEstimate4D :=
@@ -235,34 +255,35 @@ noncomputable def xFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : Sta
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     flux_f :=
       {
         d_f := vx
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ex :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ey :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ez :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
   }
 
@@ -277,34 +298,35 @@ noncomputable def vxFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : St
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+  let expr1 := (m * m)
   {
     flux_f :=
       {
-        d_f := ((m * (q * Ex)) / (m * m))
-        d_Ex := ((m * (q * f)) / (m * m))
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := ((m * (q * Ex)) / expr1)
+        d_Ex := ((m * (q * f)) / expr1)
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ex :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ey :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ez :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
   }
 
@@ -319,34 +341,35 @@ noncomputable def vyFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : St
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+  let expr1 := (m * m)
   {
     flux_f :=
       {
-        d_f := ((m * (q * Ey)) / (m * m))
-        d_Ex := 0.0
-        d_Ey := ((m * (q * f)) / (m * m))
-        d_Ez := 0.0
+        d_f := ((m * (q * Ey)) / expr1)
+        d_Ex := 0
+        d_Ey := ((m * (q * f)) / expr1)
+        d_Ez := 0
       }
     flux_Ex :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ey :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ez :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
   }
 
@@ -361,34 +384,35 @@ noncomputable def vzFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : St
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+  let expr1 := (m * m)
   {
     flux_f :=
       {
-        d_f := ((m * (q * Ez)) / (m * m))
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := ((m * (q * f)) / (m * m))
+        d_f := ((m * (q * Ez)) / expr1)
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := ((m * (q * f)) / expr1)
       }
     flux_Ex :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ey :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
     flux_Ez :=
       {
-        d_f := 0.0
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
       }
   }
 
@@ -423,11 +447,12 @@ noncomputable def xFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U 
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     lambda1 := vx
-    lambda2 := 0.0
-    lambda3 := 0.0
-    lambda4 := 0.0
+    lambda2 := 0
+    lambda3 := 0
+    lambda4 := 0
   }
 
 noncomputable def vxFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U : State) : FluxJacobianEigen :=
@@ -441,11 +466,12 @@ noncomputable def vxFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     lambda1 := ((q * Ex) / m)
-    lambda2 := 0.0
-    lambda3 := 0.0
-    lambda4 := 0.0
+    lambda2 := 0
+    lambda3 := 0
+    lambda4 := 0
   }
 
 noncomputable def vyFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U : State) : FluxJacobianEigen :=
@@ -459,11 +485,12 @@ noncomputable def vyFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     lambda1 := ((q * Ey) / m)
-    lambda2 := 0.0
-    lambda3 := 0.0
-    lambda4 := 0.0
+    lambda2 := 0
+    lambda3 := 0
+    lambda4 := 0
   }
 
 noncomputable def vzFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U : State) : FluxJacobianEigen :=
@@ -477,11 +504,12 @@ noncomputable def vzFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U
   let Ex := U.Ex
   let Ey := U.Ey
   let Ez := U.Ez
+
   {
     lambda1 := ((q * Ez) / m)
-    lambda2 := 0.0
-    lambda3 := 0.0
-    lambda4 := 0.0
+    lambda2 := 0
+    lambda3 := 0
+    lambda4 := 0
   }
 
 noncomputable def fluxJacobianEigenvalues (C : Coordinates) (P : Parameters) (U : State) : FluxJacobianEigendecomposition4D :=
@@ -550,12 +578,12 @@ theorem xWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (xWaveSpeedExprs C P U).mu3) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda3)) ∧
     ((abs (xWaveSpeedExprs C P U).mu4) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda4)) := by
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
 
 theorem vxWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (vxWaveSpeedExprs C P U).mu1) ≥ (abs (vxFluxJacobianEigenExprs C P U).lambda1)) ∧
@@ -563,12 +591,12 @@ theorem vxWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (vxWaveSpeedExprs C P U).mu3) ≥ (abs (vxFluxJacobianEigenExprs C P U).lambda3)) ∧
     ((abs (vxWaveSpeedExprs C P U).mu4) ≥ (abs (vxFluxJacobianEigenExprs C P U).lambda4)) := by
   constructor
-  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs]
+  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs]
+  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs]
-  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs]
+  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs] <;> ring_nf
+  . simp [vxWaveSpeedExprs, vxFluxJacobianEigenExprs] <;> ring_nf
 
 theorem vyWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (vyWaveSpeedExprs C P U).mu1) ≥ (abs (vyFluxJacobianEigenExprs C P U).lambda1)) ∧
@@ -576,12 +604,12 @@ theorem vyWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (vyWaveSpeedExprs C P U).mu3) ≥ (abs (vyFluxJacobianEigenExprs C P U).lambda3)) ∧
     ((abs (vyWaveSpeedExprs C P U).mu4) ≥ (abs (vyFluxJacobianEigenExprs C P U).lambda4)) := by
   constructor
-  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs]
+  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs]
+  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs]
-  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs]
+  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs] <;> ring_nf
+  . simp [vyWaveSpeedExprs, vyFluxJacobianEigenExprs] <;> ring_nf
 
 theorem vzWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (vzWaveSpeedExprs C P U).mu1) ≥ (abs (vzFluxJacobianEigenExprs C P U).lambda1)) ∧
@@ -589,12 +617,12 @@ theorem vzWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (vzWaveSpeedExprs C P U).mu3) ≥ (abs (vzFluxJacobianEigenExprs C P U).lambda3)) ∧
     ((abs (vzWaveSpeedExprs C P U).mu4) ≥ (abs (vzFluxJacobianEigenExprs C P U).lambda4)) := by
   constructor
-  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs]
+  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs]
+  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs]
-  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs]
+  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs] <;> ring_nf
+  . simp [vzWaveSpeedExprs, vzFluxJacobianEigenExprs] <;> ring_nf
 
 structure SpatialGradient where
   f_x : Real
@@ -653,11 +681,12 @@ noncomputable def xDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : St
   let Ex_vz := DU.Ex_vz
   let Ey_vz := DU.Ey_vz
   let Ez_vz := DU.Ez_vz
+
   {
-    diffusive_flux_f := 0.0
-    diffusive_flux_Ex := 0.0
-    diffusive_flux_Ey := 0.0
-    diffusive_flux_Ez := 0.0
+    diffusive_flux_f := 0
+    diffusive_flux_Ex := 0
+    diffusive_flux_Ey := 0
+    diffusive_flux_Ez := 0
   }
 
 noncomputable def vxDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFlux :=
@@ -687,11 +716,12 @@ noncomputable def vxDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : S
   let Ex_vz := DU.Ex_vz
   let Ey_vz := DU.Ey_vz
   let Ez_vz := DU.Ez_vz
+
   {
-    diffusive_flux_f := 0.0
-    diffusive_flux_Ex := 0.0
-    diffusive_flux_Ey := 0.0
-    diffusive_flux_Ez := 0.0
+    diffusive_flux_f := 0
+    diffusive_flux_Ex := 0
+    diffusive_flux_Ey := 0
+    diffusive_flux_Ez := 0
   }
 
 noncomputable def vyDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFlux :=
@@ -721,11 +751,12 @@ noncomputable def vyDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : S
   let Ex_vz := DU.Ex_vz
   let Ey_vz := DU.Ey_vz
   let Ez_vz := DU.Ez_vz
+
   {
-    diffusive_flux_f := 0.0
-    diffusive_flux_Ex := 0.0
-    diffusive_flux_Ey := 0.0
-    diffusive_flux_Ez := 0.0
+    diffusive_flux_f := 0
+    diffusive_flux_Ex := 0
+    diffusive_flux_Ey := 0
+    diffusive_flux_Ez := 0
   }
 
 noncomputable def vzDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFlux :=
@@ -755,11 +786,12 @@ noncomputable def vzDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : S
   let Ex_vz := DU.Ex_vz
   let Ey_vz := DU.Ey_vz
   let Ez_vz := DU.Ez_vz
+
   {
-    diffusive_flux_f := 0.0
-    diffusive_flux_Ex := 0.0
-    diffusive_flux_Ey := 0.0
-    diffusive_flux_Ez := 0.0
+    diffusive_flux_f := 0
+    diffusive_flux_Ex := 0
+    diffusive_flux_Ey := 0
+    diffusive_flux_Ez := 0
   }
 
 noncomputable def diffusiveFluxes (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFluxes4D :=
@@ -795,16 +827,12 @@ theorem xDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters)
     ((xDiffusiveFluxExprs C P U DU).diffusive_flux_Ey) = 0 ∧
     ((xDiffusiveFluxExprs C P U DU).diffusive_flux_Ez) = 0 := by
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
 
 theorem vxDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters) :
     let DU : SpatialGradient :=
@@ -831,16 +859,12 @@ theorem vxDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters
     ((vxDiffusiveFluxExprs C P U DU).diffusive_flux_Ey) = 0 ∧
     ((vxDiffusiveFluxExprs C P U DU).diffusive_flux_Ez) = 0 := by
   constructor
-  . simp only [vxDiffusiveFluxExprs]
-    norm_num
+  . simp only [vxDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [vxDiffusiveFluxExprs]
-    norm_num
+  . simp only [vxDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [vxDiffusiveFluxExprs]
-    norm_num
-  . simp only [vxDiffusiveFluxExprs]
-    norm_num
+  . simp only [vxDiffusiveFluxExprs] <;> ring_nf
+  . simp only [vxDiffusiveFluxExprs] <;> ring_nf
 
 theorem vyDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters) :
     let DU : SpatialGradient :=
@@ -867,16 +891,12 @@ theorem vyDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters
     ((vyDiffusiveFluxExprs C P U DU).diffusive_flux_Ey) = 0 ∧
     ((vyDiffusiveFluxExprs C P U DU).diffusive_flux_Ez) = 0 := by
   constructor
-  . simp only [vyDiffusiveFluxExprs]
-    norm_num
+  . simp only [vyDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [vyDiffusiveFluxExprs]
-    norm_num
+  . simp only [vyDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [vyDiffusiveFluxExprs]
-    norm_num
-  . simp only [vyDiffusiveFluxExprs]
-    norm_num
+  . simp only [vyDiffusiveFluxExprs] <;> ring_nf
+  . simp only [vyDiffusiveFluxExprs] <;> ring_nf
 
 theorem vzDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters) :
     let DU : SpatialGradient :=
@@ -903,16 +923,162 @@ theorem vzDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters
     ((vzDiffusiveFluxExprs C P U DU).diffusive_flux_Ey) = 0 ∧
     ((vzDiffusiveFluxExprs C P U DU).diffusive_flux_Ez) = 0 := by
   constructor
-  . simp only [vzDiffusiveFluxExprs]
-    norm_num
+  . simp only [vzDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [vzDiffusiveFluxExprs]
-    norm_num
+  . simp only [vzDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [vzDiffusiveFluxExprs]
-    norm_num
-  . simp only [vzDiffusiveFluxExprs]
-    norm_num
+  . simp only [vzDiffusiveFluxExprs] <;> ring_nf
+  . simp only [vzDiffusiveFluxExprs] <;> ring_nf
+
+structure Source where
+  source_f : Real
+  source_Ex : Real
+  source_Ey : Real
+  source_Ez : Real
+
+noncomputable def SourceExprs (C : Coordinates) (P : Parameters) (U : State) : Source :=
+  let x := C.x
+  let vx := C.vx
+  let vy := C.vy
+  let vz := C.vz
+  let q := P.q
+  let m := P.m
+  let f := U.f
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+
+  {
+    source_f := 0
+    source_Ex := 0
+    source_Ey := 0
+    source_Ez := 0
+  }
+
+structure SourceSpeed where
+  mu1 : Real
+  mu2 : Real
+  mu3 : Real
+  mu4 : Real
+
+noncomputable def SourceSpeedExprs (C : Coordinates) (P : Parameters) (U : State) : SourceSpeed :=
+  let x := C.x
+  let vx := C.vx
+  let vy := C.vy
+  let vz := C.vz
+  let q := P.q
+  let m := P.m
+  let f := U.f
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+
+  {
+    mu1 := 0
+    mu2 := 0
+    mu3 := 0
+    mu4 := 0
+  }
+
+structure SourceJacobian where
+  source_f : StateGradient
+  source_Ex : StateGradient
+  source_Ey : StateGradient
+  source_Ez : StateGradient
+
+noncomputable def SourceJacobianExprs (C : Coordinates) (P : Parameters) (U : State) : SourceJacobian :=
+  let x := C.x
+  let vx := C.vx
+  let vy := C.vy
+  let vz := C.vz
+  let q := P.q
+  let m := P.m
+  let f := U.f
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+
+  {
+    source_f :=
+      {
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+      }
+    source_Ex :=
+      {
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+      }
+    source_Ey :=
+      {
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+      }
+    source_Ez :=
+      {
+        d_f := 0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+      }
+  }
+
+structure SourceJacobianEigen where
+  lambda1 : Real
+  lambda2 : Real
+  lambda3 : Real
+  lambda4 : Real
+
+noncomputable def SourceJacobianEigenExprs (C : Coordinates) (P : Parameters) (U : State) : SourceJacobianEigen :=
+  let x := C.x
+  let vx := C.vx
+  let vy := C.vy
+  let vz := C.vz
+  let q := P.q
+  let m := P.m
+  let f := U.f
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+
+  {
+    lambda1 := 0
+    lambda2 := 0
+    lambda3 := 0
+    lambda4 := 0
+  }
+
+theorem SourceHyperbolicity (C : Coordinates) (P : Parameters) (U : State) :
+    (∃ r1 : Real, r1 = (SourceJacobianEigenExprs C P U).lambda1) ∧
+    (∃ r2 : Real, r2 = (SourceJacobianEigenExprs C P U).lambda2) ∧
+    (∃ r3 : Real, r3 = (SourceJacobianEigenExprs C P U).lambda3) ∧
+    (∃ r4 : Real, r4 = (SourceJacobianEigenExprs C P U).lambda4) := by
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda1, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda2, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda3, rfl⟩
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda4, rfl⟩
+
+theorem SourceStability (C : Coordinates) (P : Parameters) (U : State) :
+    ((abs (SourceSpeedExprs C P U).mu1) ≥ (abs (SourceJacobianEigenExprs C P U).lambda1)) ∧
+    ((abs (SourceSpeedExprs C P U).mu2) ≥ (abs (SourceJacobianEigenExprs C P U).lambda2)) ∧
+    ((abs (SourceSpeedExprs C P U).mu3) ≥ (abs (SourceJacobianEigenExprs C P U).lambda3)) ∧
+    ((abs (SourceSpeedExprs C P U).mu4) ≥ (abs (SourceJacobianEigenExprs C P U).lambda4)) := by
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
 
 end es_vlasov_1x3v
 
@@ -956,20 +1122,43 @@ noncomputable def xWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (f_R - f_L)
+  let expr2 := (max (abs vx_L) (abs vx_R))
+  let expr3 := (((vx_R * f_R) - (vx_L * f_L)) / expr2)
+  let expr4 := (Ex_R - Ex_L)
+  let expr5 := (0 - 0)
+  let expr6 := (expr5 / expr2)
+  let expr7 := (Ey_R - Ey_L)
+  let expr8 := (Ez_R - Ez_L)
+  let expr9 := (q * Ex_R)
+  let expr10 := (q * Ex_L)
+  let expr11 := (max (abs (expr10 / m)) (abs (expr9 / m)))
+  let expr12 := ((((expr9 * f_R) / m) - ((expr10 * f_L) / m)) / expr11)
+  let expr13 := (expr5 / expr11)
+  let expr14 := (q * Ey_R)
+  let expr15 := (q * Ey_L)
+  let expr16 := (max (abs (expr15 / m)) (abs (expr14 / m)))
+  let expr17 := ((((expr14 * f_R) / m) - ((expr15 * f_L) / m)) / expr16)
+  let expr18 := (expr5 / expr16)
+  let expr19 := (q * Ez_R)
+  let expr20 := (q * Ez_L)
+  let expr21 := (max (abs (expr20 / m)) (abs (expr19 / m)))
+  let expr22 := ((((expr19 * f_R) / m) - ((expr20 * f_L) / m)) / expr21)
+  let expr23 := (expr5 / expr21)
   {
     wave1 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) - (((vx_R * f_R) - (vx_L * f_L)) / (max (abs vx_L) (abs vx_R)))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) - ((0.0 - 0.0) / (max (abs vx_L) (abs vx_R)))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) - ((0.0 - 0.0) / (max (abs vx_L) (abs vx_R)))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) - ((0.0 - 0.0) / (max (abs vx_L) (abs vx_R)))))
+        wave_f := ((1 / 2 : Real) * (expr1 - expr3))
+        wave_Ex := ((1 / 2 : Real) * (expr4 - expr6))
+        wave_Ey := ((1 / 2 : Real) * (expr7 - expr6))
+        wave_Ez := ((1 / 2 : Real) * (expr8 - expr6))
       }
     wave2 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) + (((vx_R * f_R) - (vx_L * f_L)) / (max (abs vx_L) (abs vx_R)))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) + ((0.0 - 0.0) / (max (abs vx_L) (abs vx_R)))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) + ((0.0 - 0.0) / (max (abs vx_L) (abs vx_R)))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) + ((0.0 - 0.0) / (max (abs vx_L) (abs vx_R)))))
+        wave_f := ((1 / 2 : Real) * (expr1 + expr3))
+        wave_Ex := ((1 / 2 : Real) * (expr4 + expr6))
+        wave_Ey := ((1 / 2 : Real) * (expr7 + expr6))
+        wave_Ez := ((1 / 2 : Real) * (expr8 + expr6))
       }
   }
 
@@ -993,28 +1182,43 @@ noncomputable def vxWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (f_R - f_L)
+  let expr2 := (max (abs vx_L) (abs vx_R))
+  let expr3 := (((vx_R * f_R) - (vx_L * f_L)) / expr2)
+  let expr4 := (Ex_R - Ex_L)
+  let expr5 := (0 - 0)
+  let expr6 := (expr5 / expr2)
+  let expr7 := (Ey_R - Ey_L)
+  let expr8 := (Ez_R - Ez_L)
+  let expr9 := (q * Ex_R)
+  let expr10 := (q * Ex_L)
+  let expr11 := (max (abs (expr10 / m)) (abs (expr9 / m)))
+  let expr12 := ((((expr9 * f_R) / m) - ((expr10 * f_L) / m)) / expr11)
+  let expr13 := (expr5 / expr11)
+  let expr14 := (q * Ey_R)
+  let expr15 := (q * Ey_L)
+  let expr16 := (max (abs (expr15 / m)) (abs (expr14 / m)))
+  let expr17 := ((((expr14 * f_R) / m) - ((expr15 * f_L) / m)) / expr16)
+  let expr18 := (expr5 / expr16)
+  let expr19 := (q * Ez_R)
+  let expr20 := (q * Ez_L)
+  let expr21 := (max (abs (expr20 / m)) (abs (expr19 / m)))
+  let expr22 := ((((expr19 * f_R) / m) - ((expr20 * f_L) / m)) / expr21)
+  let expr23 := (expr5 / expr21)
   {
     wave1 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) - (((((q * Ex_R) * f_R) / m) - (((q * Ex_L) * f_L) / m)) / (max (abs
-          ((q * Ex_L) / m)) (abs ((q * Ex_R) / m))))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) - ((0.0 - 0.0) / (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) /
-          m))))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) - ((0.0 - 0.0) / (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) /
-          m))))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) - ((0.0 - 0.0) / (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) /
-          m))))))
+        wave_f := ((1 / 2 : Real) * (expr1 - expr12))
+        wave_Ex := ((1 / 2 : Real) * (expr4 - expr13))
+        wave_Ey := ((1 / 2 : Real) * (expr7 - expr13))
+        wave_Ez := ((1 / 2 : Real) * (expr8 - expr13))
       }
     wave2 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) + (((((q * Ex_R) * f_R) / m) - (((q * Ex_L) * f_L) / m)) / (max (abs
-          ((q * Ex_L) / m)) (abs ((q * Ex_R) / m))))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) + ((0.0 - 0.0) / (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) /
-          m))))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) + ((0.0 - 0.0) / (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) /
-          m))))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) + ((0.0 - 0.0) / (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) /
-          m))))))
+        wave_f := ((1 / 2 : Real) * (expr1 + expr12))
+        wave_Ex := ((1 / 2 : Real) * (expr4 + expr13))
+        wave_Ey := ((1 / 2 : Real) * (expr7 + expr13))
+        wave_Ez := ((1 / 2 : Real) * (expr8 + expr13))
       }
   }
 
@@ -1038,28 +1242,43 @@ noncomputable def vyWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (f_R - f_L)
+  let expr2 := (max (abs vx_L) (abs vx_R))
+  let expr3 := (((vx_R * f_R) - (vx_L * f_L)) / expr2)
+  let expr4 := (Ex_R - Ex_L)
+  let expr5 := (0 - 0)
+  let expr6 := (expr5 / expr2)
+  let expr7 := (Ey_R - Ey_L)
+  let expr8 := (Ez_R - Ez_L)
+  let expr9 := (q * Ex_R)
+  let expr10 := (q * Ex_L)
+  let expr11 := (max (abs (expr10 / m)) (abs (expr9 / m)))
+  let expr12 := ((((expr9 * f_R) / m) - ((expr10 * f_L) / m)) / expr11)
+  let expr13 := (expr5 / expr11)
+  let expr14 := (q * Ey_R)
+  let expr15 := (q * Ey_L)
+  let expr16 := (max (abs (expr15 / m)) (abs (expr14 / m)))
+  let expr17 := ((((expr14 * f_R) / m) - ((expr15 * f_L) / m)) / expr16)
+  let expr18 := (expr5 / expr16)
+  let expr19 := (q * Ez_R)
+  let expr20 := (q * Ez_L)
+  let expr21 := (max (abs (expr20 / m)) (abs (expr19 / m)))
+  let expr22 := ((((expr19 * f_R) / m) - ((expr20 * f_L) / m)) / expr21)
+  let expr23 := (expr5 / expr21)
   {
     wave1 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) - (((((q * Ey_R) * f_R) / m) - (((q * Ey_L) * f_L) / m)) / (max (abs
-          ((q * Ey_L) / m)) (abs ((q * Ey_R) / m))))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) - ((0.0 - 0.0) / (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) /
-          m))))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) - ((0.0 - 0.0) / (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) /
-          m))))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) - ((0.0 - 0.0) / (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) /
-          m))))))
+        wave_f := ((1 / 2 : Real) * (expr1 - expr17))
+        wave_Ex := ((1 / 2 : Real) * (expr4 - expr18))
+        wave_Ey := ((1 / 2 : Real) * (expr7 - expr18))
+        wave_Ez := ((1 / 2 : Real) * (expr8 - expr18))
       }
     wave2 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) + (((((q * Ey_R) * f_R) / m) - (((q * Ey_L) * f_L) / m)) / (max (abs
-          ((q * Ey_L) / m)) (abs ((q * Ey_R) / m))))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) + ((0.0 - 0.0) / (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) /
-          m))))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) + ((0.0 - 0.0) / (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) /
-          m))))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) + ((0.0 - 0.0) / (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) /
-          m))))))
+        wave_f := ((1 / 2 : Real) * (expr1 + expr17))
+        wave_Ex := ((1 / 2 : Real) * (expr4 + expr18))
+        wave_Ey := ((1 / 2 : Real) * (expr7 + expr18))
+        wave_Ez := ((1 / 2 : Real) * (expr8 + expr18))
       }
   }
 
@@ -1083,28 +1302,43 @@ noncomputable def vzWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (f_R - f_L)
+  let expr2 := (max (abs vx_L) (abs vx_R))
+  let expr3 := (((vx_R * f_R) - (vx_L * f_L)) / expr2)
+  let expr4 := (Ex_R - Ex_L)
+  let expr5 := (0 - 0)
+  let expr6 := (expr5 / expr2)
+  let expr7 := (Ey_R - Ey_L)
+  let expr8 := (Ez_R - Ez_L)
+  let expr9 := (q * Ex_R)
+  let expr10 := (q * Ex_L)
+  let expr11 := (max (abs (expr10 / m)) (abs (expr9 / m)))
+  let expr12 := ((((expr9 * f_R) / m) - ((expr10 * f_L) / m)) / expr11)
+  let expr13 := (expr5 / expr11)
+  let expr14 := (q * Ey_R)
+  let expr15 := (q * Ey_L)
+  let expr16 := (max (abs (expr15 / m)) (abs (expr14 / m)))
+  let expr17 := ((((expr14 * f_R) / m) - ((expr15 * f_L) / m)) / expr16)
+  let expr18 := (expr5 / expr16)
+  let expr19 := (q * Ez_R)
+  let expr20 := (q * Ez_L)
+  let expr21 := (max (abs (expr20 / m)) (abs (expr19 / m)))
+  let expr22 := ((((expr19 * f_R) / m) - ((expr20 * f_L) / m)) / expr21)
+  let expr23 := (expr5 / expr21)
   {
     wave1 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) - (((((q * Ez_R) * f_R) / m) - (((q * Ez_L) * f_L) / m)) / (max (abs
-          ((q * Ez_L) / m)) (abs ((q * Ez_R) / m))))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) - ((0.0 - 0.0) / (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) /
-          m))))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) - ((0.0 - 0.0) / (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) /
-          m))))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) - ((0.0 - 0.0) / (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) /
-          m))))))
+        wave_f := ((1 / 2 : Real) * (expr1 - expr22))
+        wave_Ex := ((1 / 2 : Real) * (expr4 - expr23))
+        wave_Ey := ((1 / 2 : Real) * (expr7 - expr23))
+        wave_Ez := ((1 / 2 : Real) * (expr8 - expr23))
       }
     wave2 :=
       {
-        wave_f := ((1 / 2 : Real) * ((f_R - f_L) + (((((q * Ez_R) * f_R) / m) - (((q * Ez_L) * f_L) / m)) / (max (abs
-          ((q * Ez_L) / m)) (abs ((q * Ez_R) / m))))))
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) + ((0.0 - 0.0) / (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) /
-          m))))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) + ((0.0 - 0.0) / (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) /
-          m))))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) + ((0.0 - 0.0) / (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) /
-          m))))))
+        wave_f := ((1 / 2 : Real) * (expr1 + expr22))
+        wave_Ex := ((1 / 2 : Real) * (expr4 + expr23))
+        wave_Ey := ((1 / 2 : Real) * (expr7 + expr23))
+        wave_Ez := ((1 / 2 : Real) * (expr8 + expr23))
       }
   }
 
@@ -1118,168 +1352,104 @@ noncomputable def waves (CL : Coordinates) (CR : Coordinates)
   }
 
 theorem xWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
-    ((xWaveFamilyExprs C C U U P).wave1.wave_f) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_f) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0.0 := by
+    ((xWaveFamilyExprs C C U U P).wave1.wave_f) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_f) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0 := by
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vxWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
-    ((vxWaveFamilyExprs C C U U P).wave1.wave_f) = 0.0 ∧
-    ((vxWaveFamilyExprs C C U U P).wave2.wave_f) = 0.0 ∧
-    ((vxWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0.0 ∧
-    ((vxWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0.0 ∧
-    ((vxWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0.0 ∧
-    ((vxWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0.0 ∧
-    ((vxWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0.0 ∧
-    ((vxWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0.0 := by
+    ((vxWaveFamilyExprs C C U U P).wave1.wave_f) = 0 ∧
+    ((vxWaveFamilyExprs C C U U P).wave2.wave_f) = 0 ∧
+    ((vxWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0 ∧
+    ((vxWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0 ∧
+    ((vxWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0 ∧
+    ((vxWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0 ∧
+    ((vxWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0 ∧
+    ((vxWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0 := by
   constructor
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vxWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vxWaveFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vyWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
-    ((vyWaveFamilyExprs C C U U P).wave1.wave_f) = 0.0 ∧
-    ((vyWaveFamilyExprs C C U U P).wave2.wave_f) = 0.0 ∧
-    ((vyWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0.0 ∧
-    ((vyWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0.0 ∧
-    ((vyWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0.0 ∧
-    ((vyWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0.0 ∧
-    ((vyWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0.0 ∧
-    ((vyWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0.0 := by
+    ((vyWaveFamilyExprs C C U U P).wave1.wave_f) = 0 ∧
+    ((vyWaveFamilyExprs C C U U P).wave2.wave_f) = 0 ∧
+    ((vyWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0 ∧
+    ((vyWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0 ∧
+    ((vyWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0 ∧
+    ((vyWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0 ∧
+    ((vyWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0 ∧
+    ((vyWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0 := by
   constructor
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vyWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vyWaveFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vzWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
-    ((vzWaveFamilyExprs C C U U P).wave1.wave_f) = 0.0 ∧
-    ((vzWaveFamilyExprs C C U U P).wave2.wave_f) = 0.0 ∧
-    ((vzWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0.0 ∧
-    ((vzWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0.0 ∧
-    ((vzWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0.0 ∧
-    ((vzWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0.0 ∧
-    ((vzWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0.0 ∧
-    ((vzWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0.0 := by
+    ((vzWaveFamilyExprs C C U U P).wave1.wave_f) = 0 ∧
+    ((vzWaveFamilyExprs C C U U P).wave2.wave_f) = 0 ∧
+    ((vzWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0 ∧
+    ((vzWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0 ∧
+    ((vzWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0 ∧
+    ((vzWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0 ∧
+    ((vzWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0 ∧
+    ((vzWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0 := by
   constructor
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vzWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vzWaveFamilyExprs] <;> ring_nf <;> field_simp
 
 structure StateJump where
   jump_f : Real
@@ -1429,16 +1599,12 @@ theorem xWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     ((xStateJumpExprs UL UR).jump_Ey = (xWaveSumExprs CL CR UL UR P).wave_sum_Ey) ∧
     ((xStateJumpExprs UL UR).jump_Ez = (xWaveSumExprs CL CR UL UR P).wave_sum_Ez) := by
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
 
 theorem vxWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) :
@@ -1447,16 +1613,12 @@ theorem vxWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     ((vxStateJumpExprs UL UR).jump_Ey = (vxWaveSumExprs CL CR UL UR P).wave_sum_Ey) ∧
     ((vxStateJumpExprs UL UR).jump_Ez = (vxWaveSumExprs CL CR UL UR P).wave_sum_Ez) := by
   constructor
-  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs]
-    ring_nf
+  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs]
-    ring_nf
+  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs]
-    ring_nf
-  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs]
-    ring_nf
+  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs] <;> (ring_nf)
+  . simp [vxStateJumpExprs, vxWaveSumExprs, vxWaveFamilyExprs] <;> (ring_nf)
 
 theorem vyWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) :
@@ -1465,16 +1627,12 @@ theorem vyWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     ((vyStateJumpExprs UL UR).jump_Ey = (vyWaveSumExprs CL CR UL UR P).wave_sum_Ey) ∧
     ((vyStateJumpExprs UL UR).jump_Ez = (vyWaveSumExprs CL CR UL UR P).wave_sum_Ez) := by
   constructor
-  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs]
-    ring_nf
+  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs]
-    ring_nf
+  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs]
-    ring_nf
-  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs]
-    ring_nf
+  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs] <;> (ring_nf)
+  . simp [vyStateJumpExprs, vyWaveSumExprs, vyWaveFamilyExprs] <;> (ring_nf)
 
 theorem vzWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) :
@@ -1483,16 +1641,12 @@ theorem vzWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     ((vzStateJumpExprs UL UR).jump_Ey = (vzWaveSumExprs CL CR UL UR P).wave_sum_Ey) ∧
     ((vzStateJumpExprs UL UR).jump_Ez = (vzWaveSumExprs CL CR UL UR P).wave_sum_Ez) := by
   constructor
-  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs]
-    ring_nf
+  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs]
-    ring_nf
+  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs]
-    ring_nf
-  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs]
-    ring_nf
+  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs] <;> (ring_nf)
+  . simp [vzStateJumpExprs, vzWaveSumExprs, vzWaveFamilyExprs] <;> (ring_nf)
 
 structure SpeedFamily where
   speed1 : Real
@@ -1524,9 +1678,13 @@ noncomputable def xSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (max (abs vx_L) (abs vx_R))
+  let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+  let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+  let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
   {
-    speed1 := -((max (abs vx_L) (abs vx_R)))
-    speed2 := (max (abs vx_L) (abs vx_R))
+    speed1 := (-(expr1))
+    speed2 := expr1
   }
 
 noncomputable def vxSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
@@ -1549,9 +1707,13 @@ noncomputable def vxSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (max (abs vx_L) (abs vx_R))
+  let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+  let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+  let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
   {
-    speed1 := -((max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m))))
-    speed2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+    speed1 := (-(expr2))
+    speed2 := expr2
   }
 
 noncomputable def vySpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
@@ -1574,9 +1736,13 @@ noncomputable def vySpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (max (abs vx_L) (abs vx_R))
+  let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+  let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+  let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
   {
-    speed1 := -((max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m))))
-    speed2 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+    speed1 := (-(expr3))
+    speed2 := expr3
   }
 
 noncomputable def vzSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
@@ -1599,9 +1765,13 @@ noncomputable def vzSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let Ez_R := UR.Ez
   let q := P.q
   let m := P.m
+  let expr1 := (max (abs vx_L) (abs vx_R))
+  let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+  let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+  let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
   {
-    speed1 := -((max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m))))
-    speed2 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
+    speed1 := (-(expr4))
+    speed2 := expr4
   }
 
 noncomputable def speeds (CL : Coordinates) (CR : Coordinates)
@@ -1629,160 +1799,160 @@ noncomputable def xLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def vxLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def vyLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def vzLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def xRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def vxRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (vxSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (vxSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def vyRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (vySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (vySpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def vzRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_f := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_f * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_f * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ex := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (vzSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (vzSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def leftFluctuations (CL : Coordinates) (CR : Coordinates)
@@ -1804,172 +1974,108 @@ noncomputable def rightFluctuations (CL : Coordinates) (CR : Coordinates)
   }
 
 theorem xLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((xLeftFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((xLeftFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vxLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((vxLeftFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((vxLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((vxLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((vxLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((vxLeftFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((vxLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((vxLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((vxLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vxLeftFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vyLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((vyLeftFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((vyLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((vyLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((vyLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((vyLeftFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((vyLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((vyLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((vyLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vyLeftFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vzLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((vzLeftFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((vzLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((vzLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((vzLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((vzLeftFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((vzLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((vzLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((vzLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vzLeftFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem xRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((xRightFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((xRightFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vxRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((vxRightFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((vxRightFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((vxRightFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((vxRightFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((vxRightFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((vxRightFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((vxRightFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((vxRightFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vxRightFluctuationExprs, vxWaveFamilyExprs, vxSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vyRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((vyRightFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((vyRightFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((vyRightFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((vyRightFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((vyRightFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((vyRightFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((vyRightFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((vyRightFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vyRightFluctuationExprs, vyWaveFamilyExprs, vySpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem vzRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((vzRightFluctuationExprs C C U U P).fluctuation_f) = 0.0 ∧
-    ((vzRightFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((vzRightFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((vzRightFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 := by
+    ((vzRightFluctuationExprs C C U U P).fluctuation_f) = 0 ∧
+    ((vzRightFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((vzRightFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((vzRightFluctuationExprs C C U U P).fluctuation_Ez) = 0 := by
   constructor
-  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [vzRightFluctuationExprs, vzWaveFamilyExprs, vzSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 structure FluxJump where
   flux_jump_f : Real
@@ -2085,9 +2191,20 @@ noncomputable def fluctuationSums (CL : Coordinates) (CR : Coordinates)
     vzFluctuationSum := vzFluctuationSumExprs CL CR UL UR P
   }
 
+lemma two_wave_flux_jump (sL sR J F w1 w2 : Real) (gap : sR - sL ≠ 0)
+    (h1 : w1 = (1 / 2 : Real) * J + ((1 / 2 : Real) * ((sL + sR) * J) - F) / (sR - sL))
+    (h2 : w2 = (1 / 2 : Real) * J - ((1 / 2 : Real) * ((sL + sR) * J) - F) / (sR - sL)) :
+    F = w1 * sL + w2 * sR := by
+  subst h1 h2
+  field_simp
+  ring
+
+lemma Rinv_sym_gap (a : Real) : (a - -a)⁻¹ = (1 / 2 : Real) * a⁻¹ := by
+  rw [show a - -a = 2 * a by ring, mul_inv]
+  ring
+
 theorem xFluxConservative (CL : Coordinates) (CR : Coordinates)
-    (UL : State) (UR : State) (P : Parameters)
-    (Speed1Nondegenerate : (
+    (UL : State) (UR : State) (P : Parameters) (SpeedGapNondegenerate : (
       let x_L := CL.x
       let x_R := CR.x
       let vx_L := CL.vx
@@ -2106,63 +2223,65 @@ theorem xFluxConservative (CL : Coordinates) (CR : Coordinates)
       let Ez_R := UR.Ez
       let q := P.q
       let m := P.m
-      (-((max (abs vx_L) (abs vx_R))) ≠ 0)))
-    (Speed2Nondegenerate : (
-      let x_L := CL.x
-      let x_R := CR.x
-      let vx_L := CL.vx
-      let vx_R := CR.vx
-      let vy_L := CL.vy
-      let vy_R := CR.vy
-      let vz_L := CL.vz
-      let vz_R := CR.vz
-      let f_L := UL.f
-      let f_R := UR.f
-      let Ex_L := UL.Ex
-      let Ex_R := UR.Ex
-      let Ey_L := UL.Ey
-      let Ey_R := UR.Ey
-      let Ez_L := UL.Ez
-      let Ez_R := UR.Ez
-      let q := P.q
-      let m := P.m
-      ((max (abs vx_L) (abs vx_R)) ≠ 0))) : 
-    ((xFluxJumpExprs CL CR UL UR P).flux_jump_f = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
+      let expr1 := (max (abs vx_L) (abs vx_R))
+      let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+      let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+      let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
+      (expr1 - (-(expr1)) ≠ 0))) :    ((xFluxJumpExprs CL CR UL UR P).flux_jump_f = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ey = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey) ∧
-    ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
+    ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by 
+    set sL := (xSpeedFamilyExprs CL CR UL UR P).speed1 with hsL
+    set sR := (xSpeedFamilyExprs CL CR UL UR P).speed2 with hsR
+    have gap : sR - sL ≠ 0 := by simpa only [hsL, hsR, xSpeedFamilyExprs]
+      using SpeedGapNondegenerate
+    have fluctuationSum : ∀ w1 w2 : ℝ,
+      w1 * min sL 0 + w2 * min sR 0 + (w1 * max sL 0 + w2 * max sR 0)
+      = w1 * sL + w2 * sR := by
+      intro w1 w2
+      linear_combination w1 * min_add_max sL 0 + w2 * min_add_max sR 0
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_f
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_f * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_f * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_f _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Ex
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Ex _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Ey
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Ey _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey :=
+                  (fluctuationSum _ _).symm
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Ez
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Ez _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez :=
+                  (fluctuationSum _ _).symm
 
 theorem vxFluxConservative (CL : Coordinates) (CR : Coordinates)
-    (UL : State) (UR : State) (P : Parameters)
-    (Speed1Nondegenerate : (
+    (UL : State) (UR : State) (P : Parameters) (SpeedGapNondegenerate : (
       let x_L := CL.x
       let x_R := CR.x
       let vx_L := CL.vx
@@ -2181,63 +2300,65 @@ theorem vxFluxConservative (CL : Coordinates) (CR : Coordinates)
       let Ez_R := UR.Ez
       let q := P.q
       let m := P.m
-      (-((max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))) ≠ 0)))
-    (Speed2Nondegenerate : (
-      let x_L := CL.x
-      let x_R := CR.x
-      let vx_L := CL.vx
-      let vx_R := CR.vx
-      let vy_L := CL.vy
-      let vy_R := CR.vy
-      let vz_L := CL.vz
-      let vz_R := CR.vz
-      let f_L := UL.f
-      let f_R := UR.f
-      let Ex_L := UL.Ex
-      let Ex_R := UR.Ex
-      let Ey_L := UL.Ey
-      let Ey_R := UR.Ey
-      let Ez_L := UL.Ez
-      let Ez_R := UR.Ez
-      let q := P.q
-      let m := P.m
-      ((max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m))) ≠ 0))) : 
-    ((vxFluxJumpExprs CL CR UL UR P).flux_jump_f = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
+      let expr1 := (max (abs vx_L) (abs vx_R))
+      let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+      let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+      let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
+      (expr2 - (-(expr2)) ≠ 0))) :    ((vxFluxJumpExprs CL CR UL UR P).flux_jump_f = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
     ((vxFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
     ((vxFluxJumpExprs CL CR UL UR P).flux_jump_Ey = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey) ∧
-    ((vxFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by
-  constructor
-  . simp [vxFluxJumpExprs, vxFluctuationSumExprs]
-    simp [vxFluxExprs, vxLeftFluctuationExprs, vxRightFluctuationExprs]
-    ring_nf
-    simp [vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [vxFluxJumpExprs, vxFluctuationSumExprs]
-    simp [vxFluxExprs, vxLeftFluctuationExprs, vxRightFluctuationExprs]
-    ring_nf
-    simp [vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [vxFluxJumpExprs, vxFluctuationSumExprs]
-    simp [vxFluxExprs, vxLeftFluctuationExprs, vxRightFluctuationExprs]
-    ring_nf
-    simp [vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  . simp [vxFluxJumpExprs, vxFluctuationSumExprs]
-    simp [vxFluxExprs, vxLeftFluctuationExprs, vxRightFluctuationExprs]
-    ring_nf
-    simp [vxWaveFamilyExprs, vxSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
+    ((vxFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by 
+    set sL := (vxSpeedFamilyExprs CL CR UL UR P).speed1 with hsL
+    set sR := (vxSpeedFamilyExprs CL CR UL UR P).speed2 with hsR
+    have gap : sR - sL ≠ 0 := by simpa only [hsL, hsR, vxSpeedFamilyExprs]
+      using SpeedGapNondegenerate
+    have fluctuationSum : ∀ w1 w2 : ℝ,
+      w1 * min sL 0 + w2 * min sR 0 + (w1 * max sL 0 + w2 * max sR 0)
+      = w1 * sL + w2 * sR := by
+      intro w1 w2
+      linear_combination w1 * min_add_max sL 0 + w2 * min_add_max sR 0
+    constructor
+    . calc (vxFluxJumpExprs CL CR UL UR P).flux_jump_f
+        = (vxWaveFamilyExprs CL CR UL UR P).wave1.wave_f * sL + (vxWaveFamilyExprs CL CR UL UR P).wave2.wave_f * sR :=
+              two_wave_flux_jump sL sR (vxStateJumpExprs UL UR).jump_f _ _ _ gap
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (vxFluxJumpExprs CL CR UL UR P).flux_jump_Ex
+        = (vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * sL + (vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * sR :=
+              two_wave_flux_jump sL sR (vxStateJumpExprs UL UR).jump_Ex _ _ _ gap
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (vxFluxJumpExprs CL CR UL UR P).flux_jump_Ey
+        = (vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * sL + (vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * sR :=
+              two_wave_flux_jump sL sR (vxStateJumpExprs UL UR).jump_Ey _ _ _ gap
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey :=
+                  (fluctuationSum _ _).symm
+    . calc (vxFluxJumpExprs CL CR UL UR P).flux_jump_Ez
+        = (vxWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * sL + (vxWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * sR :=
+              two_wave_flux_jump sL sR (vxStateJumpExprs UL UR).jump_Ez _ _ _ gap
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vxWaveFamilyExprs, vxSpeedFamilyExprs, vxStateJumpExprs,
+                      vxFluxJumpExprs, vxFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vxFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez :=
+                  (fluctuationSum _ _).symm
 
 theorem vyFluxConservative (CL : Coordinates) (CR : Coordinates)
-    (UL : State) (UR : State) (P : Parameters)
-    (Speed1Nondegenerate : (
+    (UL : State) (UR : State) (P : Parameters) (SpeedGapNondegenerate : (
       let x_L := CL.x
       let x_R := CR.x
       let vx_L := CL.vx
@@ -2256,63 +2377,65 @@ theorem vyFluxConservative (CL : Coordinates) (CR : Coordinates)
       let Ez_R := UR.Ez
       let q := P.q
       let m := P.m
-      (-((max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))) ≠ 0)))
-    (Speed2Nondegenerate : (
-      let x_L := CL.x
-      let x_R := CR.x
-      let vx_L := CL.vx
-      let vx_R := CR.vx
-      let vy_L := CL.vy
-      let vy_R := CR.vy
-      let vz_L := CL.vz
-      let vz_R := CR.vz
-      let f_L := UL.f
-      let f_R := UR.f
-      let Ex_L := UL.Ex
-      let Ex_R := UR.Ex
-      let Ey_L := UL.Ey
-      let Ey_R := UR.Ey
-      let Ez_L := UL.Ez
-      let Ez_R := UR.Ez
-      let q := P.q
-      let m := P.m
-      ((max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m))) ≠ 0))) : 
-    ((vyFluxJumpExprs CL CR UL UR P).flux_jump_f = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
+      let expr1 := (max (abs vx_L) (abs vx_R))
+      let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+      let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+      let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
+      (expr3 - (-(expr3)) ≠ 0))) :    ((vyFluxJumpExprs CL CR UL UR P).flux_jump_f = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
     ((vyFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
     ((vyFluxJumpExprs CL CR UL UR P).flux_jump_Ey = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey) ∧
-    ((vyFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by
-  constructor
-  . simp [vyFluxJumpExprs, vyFluctuationSumExprs]
-    simp [vyFluxExprs, vyLeftFluctuationExprs, vyRightFluctuationExprs]
-    ring_nf
-    simp [vyWaveFamilyExprs, vySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [vyFluxJumpExprs, vyFluctuationSumExprs]
-    simp [vyFluxExprs, vyLeftFluctuationExprs, vyRightFluctuationExprs]
-    ring_nf
-    simp [vyWaveFamilyExprs, vySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [vyFluxJumpExprs, vyFluctuationSumExprs]
-    simp [vyFluxExprs, vyLeftFluctuationExprs, vyRightFluctuationExprs]
-    ring_nf
-    simp [vyWaveFamilyExprs, vySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  . simp [vyFluxJumpExprs, vyFluctuationSumExprs]
-    simp [vyFluxExprs, vyLeftFluctuationExprs, vyRightFluctuationExprs]
-    ring_nf
-    simp [vyWaveFamilyExprs, vySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
+    ((vyFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by 
+    set sL := (vySpeedFamilyExprs CL CR UL UR P).speed1 with hsL
+    set sR := (vySpeedFamilyExprs CL CR UL UR P).speed2 with hsR
+    have gap : sR - sL ≠ 0 := by simpa only [hsL, hsR, vySpeedFamilyExprs]
+      using SpeedGapNondegenerate
+    have fluctuationSum : ∀ w1 w2 : ℝ,
+      w1 * min sL 0 + w2 * min sR 0 + (w1 * max sL 0 + w2 * max sR 0)
+      = w1 * sL + w2 * sR := by
+      intro w1 w2
+      linear_combination w1 * min_add_max sL 0 + w2 * min_add_max sR 0
+    constructor
+    . calc (vyFluxJumpExprs CL CR UL UR P).flux_jump_f
+        = (vyWaveFamilyExprs CL CR UL UR P).wave1.wave_f * sL + (vyWaveFamilyExprs CL CR UL UR P).wave2.wave_f * sR :=
+              two_wave_flux_jump sL sR (vyStateJumpExprs UL UR).jump_f _ _ _ gap
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (vyFluxJumpExprs CL CR UL UR P).flux_jump_Ex
+        = (vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * sL + (vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * sR :=
+              two_wave_flux_jump sL sR (vyStateJumpExprs UL UR).jump_Ex _ _ _ gap
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (vyFluxJumpExprs CL CR UL UR P).flux_jump_Ey
+        = (vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * sL + (vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * sR :=
+              two_wave_flux_jump sL sR (vyStateJumpExprs UL UR).jump_Ey _ _ _ gap
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey :=
+                  (fluctuationSum _ _).symm
+    . calc (vyFluxJumpExprs CL CR UL UR P).flux_jump_Ez
+        = (vyWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * sL + (vyWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * sR :=
+              two_wave_flux_jump sL sR (vyStateJumpExprs UL UR).jump_Ez _ _ _ gap
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vyWaveFamilyExprs, vySpeedFamilyExprs, vyStateJumpExprs,
+                      vyFluxJumpExprs, vyFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vyFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez :=
+                  (fluctuationSum _ _).symm
 
 theorem vzFluxConservative (CL : Coordinates) (CR : Coordinates)
-    (UL : State) (UR : State) (P : Parameters)
-    (Speed1Nondegenerate : (
+    (UL : State) (UR : State) (P : Parameters) (SpeedGapNondegenerate : (
       let x_L := CL.x
       let x_R := CR.x
       let vx_L := CL.vx
@@ -2331,59 +2454,62 @@ theorem vzFluxConservative (CL : Coordinates) (CR : Coordinates)
       let Ez_R := UR.Ez
       let q := P.q
       let m := P.m
-      (-((max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))) ≠ 0)))
-    (Speed2Nondegenerate : (
-      let x_L := CL.x
-      let x_R := CR.x
-      let vx_L := CL.vx
-      let vx_R := CR.vx
-      let vy_L := CL.vy
-      let vy_R := CR.vy
-      let vz_L := CL.vz
-      let vz_R := CR.vz
-      let f_L := UL.f
-      let f_R := UR.f
-      let Ex_L := UL.Ex
-      let Ex_R := UR.Ex
-      let Ey_L := UL.Ey
-      let Ey_R := UR.Ey
-      let Ez_L := UL.Ez
-      let Ez_R := UR.Ez
-      let q := P.q
-      let m := P.m
-      ((max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m))) ≠ 0))) : 
-    ((vzFluxJumpExprs CL CR UL UR P).flux_jump_f = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
+      let expr1 := (max (abs vx_L) (abs vx_R))
+      let expr2 := (max (abs ((q * Ex_L) / m)) (abs ((q * Ex_R) / m)))
+      let expr3 := (max (abs ((q * Ey_L) / m)) (abs ((q * Ey_R) / m)))
+      let expr4 := (max (abs ((q * Ez_L) / m)) (abs ((q * Ez_R) / m)))
+      (expr4 - (-(expr4)) ≠ 0))) :    ((vzFluxJumpExprs CL CR UL UR P).flux_jump_f = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f) ∧
     ((vzFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
     ((vzFluxJumpExprs CL CR UL UR P).flux_jump_Ey = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey) ∧
-    ((vzFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by
-  constructor
-  . simp [vzFluxJumpExprs, vzFluctuationSumExprs]
-    simp [vzFluxExprs, vzLeftFluctuationExprs, vzRightFluctuationExprs]
-    ring_nf
-    simp [vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [vzFluxJumpExprs, vzFluctuationSumExprs]
-    simp [vzFluxExprs, vzLeftFluctuationExprs, vzRightFluctuationExprs]
-    ring_nf
-    simp [vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [vzFluxJumpExprs, vzFluctuationSumExprs]
-    simp [vzFluxExprs, vzLeftFluctuationExprs, vzRightFluctuationExprs]
-    ring_nf
-    simp [vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  . simp [vzFluxJumpExprs, vzFluctuationSumExprs]
-    simp [vzFluxExprs, vzLeftFluctuationExprs, vzRightFluctuationExprs]
-    ring_nf
-    simp [vzWaveFamilyExprs, vzSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
+    ((vzFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) := by 
+    set sL := (vzSpeedFamilyExprs CL CR UL UR P).speed1 with hsL
+    set sR := (vzSpeedFamilyExprs CL CR UL UR P).speed2 with hsR
+    have gap : sR - sL ≠ 0 := by simpa only [hsL, hsR, vzSpeedFamilyExprs]
+      using SpeedGapNondegenerate
+    have fluctuationSum : ∀ w1 w2 : ℝ,
+      w1 * min sL 0 + w2 * min sR 0 + (w1 * max sL 0 + w2 * max sR 0)
+      = w1 * sL + w2 * sR := by
+      intro w1 w2
+      linear_combination w1 * min_add_max sL 0 + w2 * min_add_max sR 0
+    constructor
+    . calc (vzFluxJumpExprs CL CR UL UR P).flux_jump_f
+        = (vzWaveFamilyExprs CL CR UL UR P).wave1.wave_f * sL + (vzWaveFamilyExprs CL CR UL UR P).wave2.wave_f * sR :=
+              two_wave_flux_jump sL sR (vzStateJumpExprs UL UR).jump_f _ _ _ gap
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_f :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (vzFluxJumpExprs CL CR UL UR P).flux_jump_Ex
+        = (vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * sL + (vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * sR :=
+              two_wave_flux_jump sL sR (vzStateJumpExprs UL UR).jump_Ex _ _ _ gap
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (vzFluxJumpExprs CL CR UL UR P).flux_jump_Ey
+        = (vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * sL + (vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * sR :=
+              two_wave_flux_jump sL sR (vzStateJumpExprs UL UR).jump_Ey _ _ _ gap
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey :=
+                  (fluctuationSum _ _).symm
+    . calc (vzFluxJumpExprs CL CR UL UR P).flux_jump_Ez
+        = (vzWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * sL + (vzWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * sR :=
+              two_wave_flux_jump sL sR (vzStateJumpExprs UL UR).jump_Ez _ _ _ gap
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, vzWaveFamilyExprs, vzSpeedFamilyExprs, vzStateJumpExprs,
+                      vzFluxJumpExprs, vzFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (vzFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez :=
+                  (fluctuationSum _ _).symm
 
 end es_vlasov_1x3v_lax_friedrichs
 
@@ -2432,14 +2558,13 @@ noncomputable def xLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) 
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def vxLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2471,14 +2596,13 @@ noncomputable def vxLeftReconstructionExprs (CL : Coordinates) (C : Coordinates)
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def vyLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2510,14 +2634,13 @@ noncomputable def vyLeftReconstructionExprs (CL : Coordinates) (C : Coordinates)
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def vzLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2549,14 +2672,13 @@ noncomputable def vzLeftReconstructionExprs (CL : Coordinates) (C : Coordinates)
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f - ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def xRightReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2588,14 +2710,13 @@ noncomputable def xRightReconstructionExprs (CL : Coordinates) (C : Coordinates)
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def vxRightReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2627,14 +2748,13 @@ noncomputable def vxRightReconstructionExprs (CL : Coordinates) (C : Coordinates
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def vyRightReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2666,14 +2786,13 @@ noncomputable def vyRightReconstructionExprs (CL : Coordinates) (C : Coordinates
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def vzRightReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2705,14 +2824,13 @@ noncomputable def vzRightReconstructionExprs (CL : Coordinates) (C : Coordinates
   let q := P.q
   let m := P.m
   {
-    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0.0 (min (f - f_L) (f_R - f))) + (min 0.0 (max (f - f_L) (f_R -
-      f))))))
-    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
+    reconstruction_f := (f + ((1 / 2 : Real) * ((max 0 (min (f - f_L) (f_R - f))) + (min 0 (max (f - f_L) (f_R - f))))))
+    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
   }
 
 noncomputable def leftReconstruction (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -2739,20 +2857,12 @@ theorem xLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Paramet
     ((xLeftReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((xLeftReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vxLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((vxLeftReconstructionExprs C C C U U U P).reconstruction_f) = U.f ∧
@@ -2760,20 +2870,12 @@ theorem vxLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parame
     ((vxLeftReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((vxLeftReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vyLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((vyLeftReconstructionExprs C C C U U U P).reconstruction_f) = U.f ∧
@@ -2781,20 +2883,12 @@ theorem vyLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parame
     ((vyLeftReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((vyLeftReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vzLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((vzLeftReconstructionExprs C C C U U U P).reconstruction_f) = U.f ∧
@@ -2802,20 +2896,12 @@ theorem vzLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parame
     ((vzLeftReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((vzLeftReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((xRightReconstructionExprs C C C U U U P).reconstruction_f) = U.f ∧
@@ -2823,20 +2909,12 @@ theorem xRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parame
     ((xRightReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((xRightReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vxRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((vxRightReconstructionExprs C C C U U U P).reconstruction_f) = U.f ∧
@@ -2844,20 +2922,12 @@ theorem vxRightReconstructionConsistent (C : Coordinates) (U : State) (P : Param
     ((vxRightReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((vxRightReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vyRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((vyRightReconstructionExprs C C C U U U P).reconstruction_f) = U.f ∧
@@ -2865,20 +2935,12 @@ theorem vyRightReconstructionConsistent (C : Coordinates) (U : State) (P : Param
     ((vyRightReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((vyRightReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vzRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((vzRightReconstructionExprs C C C U U U P).reconstruction_f) = U.f ∧
@@ -2886,20 +2948,12 @@ theorem vzRightReconstructionConsistent (C : Coordinates) (U : State) (P : Param
     ((vzRightReconstructionExprs C C C U U U P).reconstruction_Ey) = U.Ey ∧
     ((vzRightReconstructionExprs C C C U U U P).reconstruction_Ez) = U.Ez := by
   constructor
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -2922,20 +2976,12 @@ theorem xLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordin
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey - ((1 / 2 : Real) * D) ∧
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez - ((1 / 2 : Real) * D) := by
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vxLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -2958,20 +3004,12 @@ theorem vxLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordi
     ((vxLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey - ((1 / 2 : Real) * D) ∧
     ((vxLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez - ((1 / 2 : Real) * D) := by
   constructor
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vxLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vxLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vyLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -2994,20 +3032,12 @@ theorem vyLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordi
     ((vyLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey - ((1 / 2 : Real) * D) ∧
     ((vyLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez - ((1 / 2 : Real) * D) := by
   constructor
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vyLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vyLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vzLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3030,20 +3060,12 @@ theorem vzLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordi
     ((vzLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey - ((1 / 2 : Real) * D) ∧
     ((vzLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez - ((1 / 2 : Real) * D) := by
   constructor
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vzLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vzLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3066,20 +3088,12 @@ theorem xRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordi
     ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey + ((1 / 2 : Real) * D) ∧
     ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez + ((1 / 2 : Real) * D) := by
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vxRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3102,20 +3116,12 @@ theorem vxRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coord
     ((vxRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey + ((1 / 2 : Real) * D) ∧
     ((vxRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez + ((1 / 2 : Real) * D) := by
   constructor
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vxRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vxRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vyRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3138,20 +3144,12 @@ theorem vyRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coord
     ((vyRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey + ((1 / 2 : Real) * D) ∧
     ((vyRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez + ((1 / 2 : Real) * D) := by
   constructor
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vyRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vyRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem vzRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3174,20 +3172,12 @@ theorem vzRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coord
     ((vzRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = U.Ey + ((1 / 2 : Real) * D) ∧
     ((vzRightReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = U.Ez + ((1 / 2 : Real) * D) := by
   constructor
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [vzRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [vzRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (UL : State) (U : State) (UR : State) (P : Parameters) :
@@ -3196,27 +3186,27 @@ theorem xReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coor
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ey) ∧
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ez) := by
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
 
 theorem vxReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -3226,27 +3216,27 @@ theorem vxReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coo
     ((vxLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = ((vxRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ey) ∧
     ((vxLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = ((vxRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ez) := by
   constructor
-  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
-  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vxLeftReconstructionExprs, vxRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
 
 theorem vyReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -3256,27 +3246,27 @@ theorem vyReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coo
     ((vyLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = ((vyRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ey) ∧
     ((vyLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = ((vyRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ez) := by
   constructor
-  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
-  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vyLeftReconstructionExprs, vyRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
 
 theorem vzReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -3286,28 +3276,787 @@ theorem vzReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coo
     ((vzLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ey) = ((vzRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ey) ∧
     ((vzLeftReconstructionExprs CL C CR UL U UR P).reconstruction_Ez) = ((vzRightReconstructionExprs CR C CL UR U UL P).reconstruction_Ez) := by
   constructor
-  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
-  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [vzLeftReconstructionExprs, vzRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
 
 end es_vlasov_1x3v_minmod
-                
+
+namespace es_vlasov_1x3v_ssp_rk3
+
+open es_vlasov_1x3v
+
+structure Stage where
+  stage_f : Real
+  stage_Ex : Real
+  stage_Ey : Real
+  stage_Ez : Real
+
+structure StageFamily where
+  stage1 : Stage
+  stage2 : Stage
+  stage3 : Stage
+
+structure Stages4D where
+  xStageFamily : StageFamily
+  vxStageFamily : StageFamily
+  vyStageFamily : StageFamily
+  vzStageFamily : StageFamily
+  sourceStageFamily : StageFamily
+
+noncomputable def xStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let vx0 := C0.vx
+  let vx1 := C1.vx
+  let vx2 := C2.vx
+  let vy0 := C0.vy
+  let vy1 := C1.vy
+  let vy2 := C2.vy
+  let vz0 := C0.vz
+  let vz1 := C1.vz
+  let vz2 := C2.vz
+  let f0 := U0.f
+  let f1 := U1.f
+  let f2 := U2.f
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let f0_rhs := U0_RHS.f
+  let f1_rhs := U1_RHS.f
+  let f2_rhs := U2_RHS.f
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let q := P.q
+  let m := P.m
+  {
+    stage1 :=
+      {
+        stage_f := (f0 + (dt * f0_rhs))
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+      }
+    stage2 :=
+      {
+        stage_f := (((3 / 4 : Real) * f0) + ((1 / 4 : Real) * (f1 + (dt * f1_rhs))))
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_f := (((1 / 3) * f0) + ((2 / 3) * (f2 + (dt * f2_rhs))))
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+      }
+  }
+
+noncomputable def vxStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let vx0 := C0.vx
+  let vx1 := C1.vx
+  let vx2 := C2.vx
+  let vy0 := C0.vy
+  let vy1 := C1.vy
+  let vy2 := C2.vy
+  let vz0 := C0.vz
+  let vz1 := C1.vz
+  let vz2 := C2.vz
+  let f0 := U0.f
+  let f1 := U1.f
+  let f2 := U2.f
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let f0_rhs := U0_RHS.f
+  let f1_rhs := U1_RHS.f
+  let f2_rhs := U2_RHS.f
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let q := P.q
+  let m := P.m
+  {
+    stage1 :=
+      {
+        stage_f := (f0 + (dt * f0_rhs))
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+      }
+    stage2 :=
+      {
+        stage_f := (((3 / 4 : Real) * f0) + ((1 / 4 : Real) * (f1 + (dt * f1_rhs))))
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_f := (((1 / 3) * f0) + ((2 / 3) * (f2 + (dt * f2_rhs))))
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+      }
+  }
+
+noncomputable def vyStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let vx0 := C0.vx
+  let vx1 := C1.vx
+  let vx2 := C2.vx
+  let vy0 := C0.vy
+  let vy1 := C1.vy
+  let vy2 := C2.vy
+  let vz0 := C0.vz
+  let vz1 := C1.vz
+  let vz2 := C2.vz
+  let f0 := U0.f
+  let f1 := U1.f
+  let f2 := U2.f
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let f0_rhs := U0_RHS.f
+  let f1_rhs := U1_RHS.f
+  let f2_rhs := U2_RHS.f
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let q := P.q
+  let m := P.m
+  {
+    stage1 :=
+      {
+        stage_f := (f0 + (dt * f0_rhs))
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+      }
+    stage2 :=
+      {
+        stage_f := (((3 / 4 : Real) * f0) + ((1 / 4 : Real) * (f1 + (dt * f1_rhs))))
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_f := (((1 / 3) * f0) + ((2 / 3) * (f2 + (dt * f2_rhs))))
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+      }
+  }
+
+noncomputable def vzStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let vx0 := C0.vx
+  let vx1 := C1.vx
+  let vx2 := C2.vx
+  let vy0 := C0.vy
+  let vy1 := C1.vy
+  let vy2 := C2.vy
+  let vz0 := C0.vz
+  let vz1 := C1.vz
+  let vz2 := C2.vz
+  let f0 := U0.f
+  let f1 := U1.f
+  let f2 := U2.f
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let f0_rhs := U0_RHS.f
+  let f1_rhs := U1_RHS.f
+  let f2_rhs := U2_RHS.f
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let q := P.q
+  let m := P.m
+  {
+    stage1 :=
+      {
+        stage_f := (f0 + (dt * f0_rhs))
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+      }
+    stage2 :=
+      {
+        stage_f := (((3 / 4 : Real) * f0) + ((1 / 4 : Real) * (f1 + (dt * f1_rhs))))
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_f := (((1 / 3) * f0) + ((2 / 3) * (f2 + (dt * f2_rhs))))
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+      }
+  }
+
+noncomputable def sourceStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let vx0 := C0.vx
+  let vx1 := C1.vx
+  let vx2 := C2.vx
+  let vy0 := C0.vy
+  let vy1 := C1.vy
+  let vy2 := C2.vy
+  let vz0 := C0.vz
+  let vz1 := C1.vz
+  let vz2 := C2.vz
+  let f0 := U0.f
+  let f1 := U1.f
+  let f2 := U2.f
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let f0_rhs := U0_RHS.f
+  let f1_rhs := U1_RHS.f
+  let f2_rhs := U2_RHS.f
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let q := P.q
+  let m := P.m
+  {
+    stage1 :=
+      {
+        stage_f := (f0 + (dt * f0_rhs))
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+      }
+    stage2 :=
+      {
+        stage_f := (((3 / 4 : Real) * f0) + ((1 / 4 : Real) * (f1 + (dt * f1_rhs))))
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_f := (((1 / 3) * f0) + ((2 / 3) * (f2 + (dt * f2_rhs))))
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+      }
+  }
+
+noncomputable def stages (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates) (U0 : State) (U1 : State) (U2 : State)
+    (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : Stages4D :=
+  {
+    xStageFamily := xStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+    vxStageFamily := vxStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+    vyStageFamily := vyStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+    vzStageFamily := vzStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+    sourceStageFamily := sourceStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+  }
+
+theorem xStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_f) = U.f ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_f) = U.f ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_f) = U.f ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  . simp [xStageFamilyExprs] <;> ring_nf
+
+theorem vxStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_f) = U.f ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_f) = U.f ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_f) = U.f ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  . simp [vxStageFamilyExprs] <;> ring_nf
+
+theorem vyStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_f) = U.f ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_f) = U.f ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_f) = U.f ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  . simp [vyStageFamilyExprs] <;> ring_nf
+
+theorem vzStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_f) = U.f ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_f) = U.f ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_f) = U.f ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  . simp [vzStageFamilyExprs] <;> ring_nf
+
+theorem sourceStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_f) = U.f ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_f) = U.f ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_f) = U.f ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+
+theorem xStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        f := 0
+        Ex := 0
+        Ey := 0
+        Ez := 0
+      }
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_f) = U.f ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_f) = U.f ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_f) = U.f ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  . simp [xStageFamilyExprs] <;> ring_nf
+
+theorem vxStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        f := 0
+        Ex := 0
+        Ey := 0
+        Ez := 0
+      }
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_f) = U.f ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_f) = U.f ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_f) = U.f ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((vxStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vxStageFamilyExprs] <;> ring_nf
+  . simp [vxStageFamilyExprs] <;> ring_nf
+
+theorem vyStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        f := 0
+        Ex := 0
+        Ey := 0
+        Ez := 0
+      }
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_f) = U.f ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_f) = U.f ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_f) = U.f ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((vyStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vyStageFamilyExprs] <;> ring_nf
+  . simp [vyStageFamilyExprs] <;> ring_nf
+
+theorem vzStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        f := 0
+        Ex := 0
+        Ey := 0
+        Ez := 0
+      }
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_f) = U.f ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_f) = U.f ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_f) = U.f ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((vzStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [vzStageFamilyExprs] <;> ring_nf
+  . simp [vzStageFamilyExprs] <;> ring_nf
+
+theorem sourceStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        f := 0
+        Ex := 0
+        Ey := 0
+        Ez := 0
+      }
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_f) = U.f ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_f) = U.f ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_f) = U.f ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez := by
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+
+end es_vlasov_1x3v_ssp_rk3
